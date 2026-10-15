@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | CareerConnect Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col">
+
+        <div class="px-6 py-6 border-b border-gray-100">
+            <a href="../index.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+
+            <p class="text-xs text-muted mt-1">
+                Administration Panel
+            </p>
+        </div>
+
+
+        <!-- ADMIN PROFILE -->
+        <div class="px-6 py-5 border-b border-gray-100">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                    {{ADMIN_INITIALS}}
+                </div>
+
+                <div>
+
+                    <h3 class="font-semibold text-sm">
+                        {{ADMIN_NAME}}
+                    </h3>
+
+                    <p class="text-xs text-muted mt-1">
+                        Administrator
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <nav class="flex-1 px-4 py-6 space-y-2">
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+
+                <span>▦</span>
+
+                <span class="font-medium">
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="users.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-50 text-brand">
+
+                <span>♙</span>
+
+                <span class="font-semibold">
+                    Manage Users
+                </span>
+
+            </a>
+
+
+            <a href="recruiters.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+
+                <span>♧</span>
+
+                <span class="font-medium">
+                    Manage Recruiters
+                </span>
+
+            </a>
+
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+
+                <span>▤</span>
+
+                <span class="font-medium">
+                    Manage Jobs
+                </span>
+
+            </a>
+
+
+            <a href="reports.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+
+                <span>▥</span>
+
+                <span class="font-medium">
+                    Reports & Analytics
+                </span>
+
+            </a>
+
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+
+                <span>⚙</span>
+
+                <span class="font-medium">
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+        <div class="p-4 border-t border-gray-100">
+
+            <a href="../login.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50">
+
+                <span>↪</span>
+
+                <span class="font-medium">
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0">
+
+        <!-- TOP NAVBAR -->
+        <header class="bg-white border-b border-gray-200 px-5 md:px-8 py-4">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                <div>
+
+                    <p class="text-sm text-muted">
+                        Administration / Manage Users
+                    </p>
+
+                    <h1 class="text-xl md:text-2xl font-bold mt-1">
+                        Manage Candidates
+                    </h1>
+
+                </div>
+
+
+                <div class="flex items-center gap-3">
+
+                    <div class="text-right">
+
+                        <p class="text-sm font-semibold">
+                            {{ADMIN_NAME}}
+                        </p>
+
+                        <p class="text-xs text-muted">
+                            Administrator
+                        </p>
+
+                    </div>
+
+
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                        {{ADMIN_INITIALS}}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE BODY -->
+        <div class="p-5 md:p-8 max-w-7xl mx-auto">
+
+
+            <!-- INTRO -->
+            <section class="mb-8">
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+                    <div>
+
+                        <h2 class="text-2xl font-bold">
+                            Candidate Accounts
+                        </h2>
+
+                        <p class="text-muted mt-2">
+                            View candidate accounts and manage their platform access.
+                        </p>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="bg-brand text-white px-5 py-3 rounded-xl font-semibold hover:bg-brandDark">
+
+                        + Add Candidate
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+
+
+                <!-- TOTAL CANDIDATES -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-5">
+
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-brand flex items-center justify-center text-xl">
+                        ♙
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        Total Candidates
+                    </p>
+
+                    <h3 class="text-3xl font-bold mt-1">
+                        {{TOTAL_CANDIDATES}}
+                    </h3>
+
+                    <p class="text-xs text-muted mt-2">
+                        Registered candidate accounts
+                    </p>
+
+                </div>
+
+
+                <!-- ACTIVE -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-5">
+
+                    <div class="w-11 h-11 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl">
+                        ✓
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        Active Accounts
+                    </p>
+
+                    <h3 class="text-3xl font-bold mt-1">
+                        {{ACTIVE_CANDIDATES}}
+                    </h3>
+
+                    <p class="text-xs text-muted mt-2">
+                        Currently active
+                    </p>
+
+                </div>
+
+
+                <!-- PENDING -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-5">
+
+                    <div class="w-11 h-11 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center text-xl">
+                        ◷
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        Pending Verification
+                    </p>
+
+                    <h3 class="text-3xl font-bold mt-1">
+                        {{PENDING_CANDIDATES}}
+                    </h3>
+
+                    <p class="text-xs text-muted mt-2">
+                        Awaiting verification
+                    </p>
+
+                </div>
+
+
+                <!-- SUSPENDED -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-5">
+
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
+                        ⊘
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        Suspended Accounts
+                    </p>
+
+                    <h3 class="text-3xl font-bold mt-1">
+                        {{SUSPENDED_CANDIDATES}}
+                    </h3>
+
+                    <p class="text-xs text-muted mt-2">
+                        Currently blocked
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <section class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6 mb-6">
+
+                <div class="mb-5">
+
+                    <h3 class="text-lg font-bold">
+                        Search & Filter Candidates
+                    </h3>
+
+                    <p class="text-sm text-muted mt-1">
+                        Find candidate accounts using their name, email, or account status.
+                    </p>
+
+                </div>
+
+
+                <form action="/admin/users.html"
+                      method="get"
+                      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+
+
+                    <!-- SEARCH -->
+                    <div class="xl:col-span-2">
+
+                        <label for="search"
+                               class="block text-sm font-semibold mb-2">
+
+                            Search candidates
+
+                        </label>
+
+
+                        <input
+                                type="search"
+                                id="search"
+                                name="search"
+                                value="{{SEARCH}}"
+                                placeholder="Search by name or email..."
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div>
+
+                        <label for="status"
+                               class="block text-sm font-semibold mb-2">
+
+                            Account status
+
+                        </label>
+
+
+                        <select
+                                id="status"
+                                name="status"
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+
+                            <option value=""
+                                    {{STATUS_ALL_SELECTED}}>
+
+                                All statuses
+
+                            </option>
+
+
+                            <option value="active"
+                                    {{STATUS_ACTIVE_SELECTED}}>
+
+                                Active
+
+                            </option>
+
+
+                            <option value="pending"
+                                    {{STATUS_PENDING_SELECTED}}>
+
+                                Pending verification
+
+                            </option>
+
+
+                            <option value="suspended"
+                                    {{STATUS_SUSPENDED_SELECTED}}>
+
+                                Suspended
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SORT -->
+                    <div>
+
+                        <label for="sort"
+                               class="block text-sm font-semibold mb-2">
+
+                            Sort by
+
+                        </label>
+
+
+                        <select
+                                id="sort"
+                                name="sort"
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+
+                            <option value="newest"
+                                    {{SORT_NEWEST_SELECTED}}>
+
+                                Newest first
+
+                            </option>
+
+
+                            <option value="oldest"
+                                    {{SORT_OLDEST_SELECTED}}>
+
+                                Oldest first
+
+                            </option>
+
+
+                            <option value="name"
+                                    {{SORT_NAME_SELECTED}}>
+
+                                Name A–Z
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+                    <div class="md:col-span-2 xl:col-span-4 flex flex-col sm:flex-row gap-3 justify-end">
+
+                        <button type="reset"
+                                class="border border-gray-300 rounded-xl px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50">
+
+                            Clear Filters
+
+                        </button>
+
+
+                        <button type="submit"
+                                class="bg-brand text-white rounded-xl px-6 py-3 font-semibold hover:bg-brandDark">
+
+                            Search Candidates
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- CANDIDATES TABLE -->
+            <section class="bg-white border border-gray-200 rounded-2xl overflow-hidden mb-8">
+
+
+                <div class="p-5 md:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+                    <div>
+
+                        <h3 class="text-lg font-bold">
+                            All Candidates
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Candidate accounts registered on CareerConnect.
+                        </p>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="border border-gray-300 rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+
+                        Export Records
+
+                    </button>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="bg-gray-50 text-muted">
+
+                        <tr>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Candidate
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Email
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Registered
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Applications
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Status
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y divide-gray-100">
+
+                        {{CANDIDATE_ROWS}}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                <div class="p-5 md:px-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+
+                    <p class="text-sm text-muted">
+
+                        Showing
+
+                        <span class="font-semibold text-dark">
+                            {{FILTERED_COUNT}}
+                        </span>
+
+                        of
+
+                        <span class="font-semibold text-dark">
+                            {{TOTAL_CANDIDATES}}
+                        </span>
+
+                        candidates
+
+                    </p>
+
+
+                    <div class="flex items-center gap-2">
+
+                        <button type="button"
+                                class="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-400"
+                                disabled>
+
+                            Previous
+
+                        </button>
+
+
+                        <button type="button"
+                                class="bg-brand text-white rounded-lg px-4 py-2 text-sm font-semibold">
+
+                            1
+
+                        </button>
+
+
+                        <button type="button"
+                                class="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-400"
+                                disabled>
+
+                            Next
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADMIN INFORMATION -->
+            <section class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 md:p-6">
+
+                <div class="flex items-start gap-4">
+
+                    <div class="w-10 h-10 rounded-xl bg-white text-brand flex items-center justify-center text-xl shrink-0">
+                        ℹ
+                    </div>
+
+
+                    <div>
+
+                        <h3 class="font-bold">
+                            Administrative Access
+                        </h3>
+
+
+                        <p class="text-sm text-gray-700 mt-2 leading-relaxed">
+
+                            Candidate records are loaded directly from the CareerConnect database.
+                            Only administrators can access this page.
+
+                        </p>
+
+
+                        <p class="text-sm text-gray-700 mt-2 leading-relaxed">
+
+                            Search and filtering are handled by the Java backend.
+                            Account verification, suspension, reactivation,
+                            and candidate management actions will be implemented separately.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="text-center text-sm text-muted py-8">
+
+                © 2026 CareerConnect. All rights reserved.
+
+            </footer>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

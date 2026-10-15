@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Applicant | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<!-- Header -->
+<header class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+
+        <div class="flex items-center justify-between">
+
+            <a href="/recruiter/dashboard.html"
+               class="flex items-center gap-2">
+
+                <div class="w-9 h-9 rounded-lg bg-brand
+                            flex items-center justify-center
+                            text-white font-bold">
+                    C
+                </div>
+
+                <span class="text-xl font-bold text-gray-800">
+                    CareerConnect
+                </span>
+
+            </a>
+
+            <form action="/logout" method="post">
+
+                <button type="submit"
+                        class="text-sm font-semibold text-gray-600
+                               hover:text-red-600">
+
+                    Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- Main -->
+<main class="max-w-6xl mx-auto px-6 py-8">
+
+    <!-- Back -->
+    <div class="mb-6">
+
+        <a href="/recruiter/applicants.html"
+           class="text-brand hover:underline font-semibold">
+
+            ← Back to Applicants
+
+        </a>
+
+    </div>
+
+
+    <!-- Page Heading -->
+    <div class="mb-8">
+
+        <h1 class="text-3xl font-bold text-gray-900">
+            Review Applicant
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Review the candidate's application details.
+        </p>
+
+    </div>
+
+
+    <!-- Candidate Card -->
+    <div class="bg-white rounded-xl border border-gray-200
+                shadow-sm overflow-hidden">
+
+
+        <!-- Candidate Header -->
+        <div class="p-6 border-b border-gray-200">
+
+            <div class="flex items-center gap-5">
+
+                <!-- Initials -->
+                <div class="w-16 h-16 rounded-full
+                            bg-blue-100 text-blue-700
+                            flex items-center justify-center
+                            text-xl font-bold">
+
+                    {{CANDIDATE_INITIALS}}
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="text-2xl font-bold text-gray-900">
+
+                        {{CANDIDATE_NAME}}
+
+                    </h2>
+
+                    <p class="text-gray-500 mt-1">
+
+                        {{CANDIDATE_EMAIL}}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Candidate Information -->
+        <div class="p-6">
+
+            <h3 class="text-lg font-bold text-gray-900 mb-5">
+
+                Candidate Information
+
+            </h3>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                <!-- Email -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Email
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{CANDIDATE_EMAIL}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Phone -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Phone
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{CANDIDATE_PHONE}}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Job Information -->
+        <div class="p-6 border-t border-gray-200">
+
+            <h3 class="text-lg font-bold text-gray-900 mb-5">
+
+                Job Information
+
+            </h3>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                <!-- Job Title -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Job Title
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{JOB_TITLE}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Company -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Company
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{COMPANY_NAME}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Location -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Location
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{LOCATION}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Job Type -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Job Type
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{JOB_TYPE}}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Application Information -->
+        <div class="p-6 border-t border-gray-200">
+
+            <h3 class="text-lg font-bold text-gray-900 mb-5">
+
+                Application Information
+
+            </h3>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                <!-- Applied Date -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Applied Date
+                    </p>
+
+                    <p class="font-semibold text-gray-800">
+
+                        {{APPLIED_DATE}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Current Status -->
+                <div>
+
+                    <p class="text-sm text-gray-500 mb-1">
+                        Current Status
+                    </p>
+
+                    <span class="inline-block
+                                 px-3 py-1 rounded-full
+                                 bg-blue-100 text-blue-700
+                                 text-sm font-semibold">
+
+                        {{APPLICATION_STATUS}}
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Cover Letter -->
+        <div class="p-6 border-t border-gray-200">
+
+            <h3 class="text-lg font-bold text-gray-900 mb-4">
+
+                Cover Letter
+
+            </h3>
+
+
+            <div class="bg-gray-50 border border-gray-200
+                        rounded-lg p-5">
+
+                <p class="text-gray-700 leading-7 whitespace-pre-line">
+
+                    {{COVER_LETTER}}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Update Application Status -->
+        <div class="p-6 border-t border-gray-200">
+
+            <h3 class="text-lg font-bold text-gray-900 mb-4">
+
+                Update Application Status
+
+            </h3>
+
+
+            <form action="/recruiter/update-application-status"
+                  method="post"
+                  class="flex flex-col sm:flex-row gap-3">
+
+
+                <!-- Application ID -->
+                <input type="hidden"
+                       name="applicationId"
+                       value="{{APPLICATION_ID}}">
+
+
+                <!-- Status -->
+                <select name="status"
+                        class="px-4 py-2.5 rounded-lg
+                               border border-gray-300
+                               bg-white text-gray-700
+                               focus:outline-none
+                               focus:ring-2 focus:ring-blue-500">
+
+
+                    <option value="APPLIED">
+                        New Application
+                    </option>
+
+
+                    <option value="UNDER_REVIEW">
+                        Under Review
+                    </option>
+
+
+                    <option value="SHORTLISTED">
+                        Shortlisted
+                    </option>
+
+
+                    <option value="REJECTED">
+                        Rejected
+                    </option>
+
+
+                </select>
+
+
+                <!-- Update Button -->
+                <button type="submit"
+                        class="px-5 py-2.5 rounded-lg
+                               bg-brand text-white
+                               font-semibold
+                               hover:bg-brandDark">
+
+                    Update Status
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- Actions -->
+        <div class="p-6 border-t border-gray-200
+                    flex items-center gap-3">
+
+
+            <a href="/recruiter/applicants.html"
+               class="px-5 py-2.5 rounded-lg
+                      border border-gray-300
+                      text-gray-700 font-semibold
+                      hover:bg-gray-50">
+
+                Back to Applicants
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- Footer -->
+<footer class="border-t border-gray-200 mt-12 bg-white">
+
+    <div class="max-w-6xl mx-auto px-6 py-6">
+
+        <p class="text-sm text-gray-500 text-center">
+
+            © 2026 CareerConnect. All rights reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

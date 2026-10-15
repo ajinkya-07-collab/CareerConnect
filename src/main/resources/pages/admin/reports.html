@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | CareerConnect Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-100 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex w-64 bg-white border-r border-slate-200 flex-col">
+
+        <!-- LOGO -->
+        <div class="px-6 py-6 border-b border-slate-100">
+            <a href="../index.html" class="text-2xl font-extrabold text-brand">
+                CareerConnect
+            </a>
+            <p class="text-xs text-muted mt-1">Administration Panel</p>
+        </div>
+
+        <!-- ADMIN PROFILE -->
+        <div class="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                {{ADMIN_INITIALS}}
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-sm">{{ADMIN_NAME}}</h3>
+                <p class="text-xs text-muted">Administrator</p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="flex-1 px-4 py-5 space-y-1">
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>▦</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+
+            <a href="users.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>♙</span>
+                <span class="font-medium">Manage Users</span>
+            </a>
+
+            <a href="recruiters.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>♧</span>
+                <span class="font-medium">Manage Recruiters</span>
+            </a>
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>▤</span>
+                <span class="font-medium">Manage Jobs</span>
+            </a>
+
+            <a href="reports.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-50 text-brand">
+                <span>▥</span>
+                <span class="font-semibold">Reports & Analytics</span>
+            </a>
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>⚙</span>
+                <span class="font-medium">Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="p-4 border-t border-slate-100">
+            <form action="/logout" method="post">
+                <button type="submit"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50">
+                    <span>↪</span>
+                    <span class="font-medium">Logout</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0">
+
+        <!-- TOPBAR -->
+        <header class="bg-white border-b border-slate-200 px-5 md:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+            <div>
+                <h1 class="text-2xl font-bold">Reports & Analytics</h1>
+                <p class="text-sm text-muted mt-1">
+                    Monitor platform activity and recruitment trends.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <a href="{{EXPORT_URL}}" class="px-4 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50">Export CSV</a>
+
+                <div class="w-10 h-10 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                    {{ADMIN_INITIALS}}
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="p-5 md:p-8 space-y-8">
+
+            <!-- DATE FILTER -->
+            <section class="bg-white rounded-xl border border-slate-200 p-5">
+
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+
+                    <div>
+                        <h2 class="text-lg font-bold">Platform Overview</h2>
+                        <p class="text-sm text-muted mt-1">
+                            Review activity across CareerConnect.
+                        </p>
+                    </div>
+
+                    <form action="reports.html" method="get" class="flex flex-col sm:flex-row gap-3">
+
+                        <div>
+                            <label for="startDate" class="block text-sm font-medium mb-1">Start Date</label>
+                            <input type="date" id="startDate" name="startDate" value="{{START_DATE}}"
+                                   class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-full">
+                        </div>
+
+                        <div>
+                            <label for="endDate" class="block text-sm font-medium mb-1">End Date</label>
+                            <input type="date" id="endDate" name="endDate" value="{{END_DATE}}"
+                                   class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-full">
+                        </div>
+
+                        <button type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-5 py-2 rounded-lg text-sm font-semibold self-end">
+                            Apply
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                <!-- TOTAL USERS -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-muted">New Candidates</p>
+                        <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                            ♙
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold mt-4">{{NEW_CANDIDATES}}</h3>
+
+                    <p class="text-sm text-muted mt-2">in the selected period</p>
+                </div>
+
+                <!-- RECRUITERS -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-muted">New Recruiters</p>
+                        <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">
+                            ♧
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold mt-4">{{NEW_RECRUITERS}}</h3>
+
+                    <p class="text-sm text-muted mt-2">in the selected period</p>
+                </div>
+
+                <!-- JOBS -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-muted">Jobs Posted</p>
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                            ▤
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold mt-4">{{JOBS_POSTED}}</h3>
+
+                    <p class="text-sm text-muted mt-2">in the selected period</p>
+                </div>
+
+                <!-- APPLICATIONS -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-muted">Applications</p>
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                            ✓
+                        </div>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold mt-4">{{APPLICATIONS}}</h3>
+
+                    <p class="text-sm text-muted mt-2">in the selected period</p>
+                </div>
+
+            </section>
+
+            <!-- RECRUITMENT ACTIVITY -->
+            <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+                <!-- APPLICATION STATUS -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold">Application Status Overview</h2>
+                        <p class="text-sm text-muted mt-1">
+                            Distribution of submitted applications.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+{{STATUS_BARS}}
+                    </div>
+
+                </div>
+
+                <!-- JOB CATEGORY -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6">
+
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold">Jobs by Category</h2>
+                        <p class="text-sm text-muted mt-1">
+                            Jobs posted in the selected period, by department.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+{{CATEGORY_BARS}}
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MONTHLY ACTIVITY -->
+            <section class="bg-white rounded-xl border border-slate-200 p-6">
+
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold">Monthly Platform Activity</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Last six months (not affected by the date filter).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <!-- APPLICATIONS -->
+                    <div>
+                        <h3 class="font-semibold text-sm mb-5">Applications Submitted</h3>
+
+                        <div class="flex items-end justify-between gap-3 h-48 border-b border-l border-slate-200 px-3">
+{{APPLICATION_CHART}}
+                        </div>
+                    </div>
+
+                    <!-- JOB POSTS -->
+                    <div>
+                        <h3 class="font-semibold text-sm mb-5">Jobs Posted</h3>
+
+                        <div class="flex items-end justify-between gap-3 h-48 border-b border-l border-slate-200 px-3">
+{{JOB_CHART}}
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- TOP RECRUITERS -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-100">
+                    <h2 class="text-lg font-bold">Recruiter Activity</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Most active recruiters among jobs posted in the selected period.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Recruiter</th>
+                            <th class="px-6 py-4 font-semibold">Jobs Posted</th>
+                            <th class="px-6 py-4 font-semibold">Applications Received</th>
+                            <th class="px-6 py-4 font-semibold">Shortlisted</th>
+                        </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100">
+{{RECRUITER_ACTIVITY_ROWS}}
+</tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER NOTE -->
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+                <p class="text-sm text-blue-800">
+                    Figures are calculated live from the database for
+                    <strong>{{START_DATE}}</strong> to <strong>{{END_DATE}}</strong>.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

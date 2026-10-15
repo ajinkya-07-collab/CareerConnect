@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<!-- Navbar -->
+
+<nav class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between">
+
+                        <a href="../index.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+
+            <div class="hidden md:flex items-center gap-7">
+                <a href="../index.html" class="text-gray-600 hover:text-brand">Home</a>
+                <a href="../jobs.html" class="text-gray-600 hover:text-brand">Browse Jobs</a>
+                <a href="dashboard.html" class="text-gray-600 hover:text-brand">Dashboard</a>
+                <a href="applications.html" class="text-gray-600 hover:text-brand">My Applications</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:block text-right">
+                    <p class="text-sm font-semibold">{{CANDIDATE_NAME}}</p>
+                    <p class="text-xs text-muted">Candidate</p>
+                </div>
+
+                <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold">
+                    {{CANDIDATE_INITIALS}}
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+</nav>
+
+<!-- Main Layout -->
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+
+                <div class="flex items-center gap-3 pb-5 border-b border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold text-lg">
+                        {{CANDIDATE_INITIALS}}
+                    </div>
+
+                    <div>
+                        <h2 class="font-semibold">{{CANDIDATE_NAME}}</h2>
+                        <p class="text-sm text-muted">Job Seeker</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 space-y-2">
+
+                    <a href="dashboard.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>▦</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../jobs.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>⌕</span>
+                        <span>Browse Jobs</span>
+                    </a>
+
+                    <a href="applications.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>▤</span>
+                        <span>My Applications</span>
+                    </a>
+
+                    <a href="saved-jobs.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>♡</span>
+                        <span>Saved Jobs</span>
+                    </a>
+
+                    <a href="profile.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>♙</span>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="settings.html"
+                       class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-50 text-brand font-semibold">
+                        <span>⚙</span>
+                        <span>Settings</span>
+                    </a>
+
+                    <form action="/logout" method="post">
+                        <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50">
+                            <span>⇥</span>
+                            <span>Logout</span>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+
+            <!-- Help Card -->
+            <div class="bg-indigo-50 rounded-xl p-5 mt-6">
+                <h3 class="font-semibold text-dark">Account security</h3>
+                <p class="text-sm text-muted mt-2">
+                    Use a strong, unique password and keep your account information up to date.
+                </p>
+
+                <a href="profile.html"
+                   class="inline-block mt-4 text-sm font-semibold text-brand hover:text-brandDark">
+                    Review Profile →
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="lg:col-span-3">
+
+            <!-- Page Heading -->
+            <div class="mb-7">
+                <h1 class="text-2xl sm:text-3xl font-bold">Account Settings</h1>
+                <p class="text-muted mt-2">
+                    Manage your account security and communication preferences.
+                </p>
+            </div>
+
+
+            {{MESSAGE}}
+
+            <!-- Account Information -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Account Information</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Basic information associated with your account.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-5 sm:p-6">
+                    <input type="hidden" name="section" value="account">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="accountName" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Full Name
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="accountName"
+                                    name="accountName"
+                                    value="{{CANDIDATE_NAME_VALUE}}"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="accountEmail" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Email Address
+                            </label>
+
+                            <input
+                                    type="email"
+                                    id="accountEmail"
+                                    name="accountEmail"
+                                    value="{{CANDIDATE_EMAIL}}" readonly
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="accountPhone" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Phone Number
+                            </label>
+
+                            <input
+                                    type="tel"
+                                    id="accountPhone"
+                                    name="accountPhone"
+                                    maxlength="15"
+                                    value="{{CANDIDATE_PHONE}}"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="accountRole" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Account Role
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="accountRole"
+                                    value="Candidate"
+                                    readonly
+                                    class="w-full border border-gray-200 bg-gray-100 text-gray-500 rounded-lg px-4 py-3 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="accountStatus" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Account Status
+                            </label>
+
+                            <div class="flex items-center h-[50px]">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                Active
+              </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button
+                                type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Account Information
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Change Password -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Change Password</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Update your password to help protect your account.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-5 sm:p-6">
+                    <input type="hidden" name="section" value="password">
+
+                    <div class="space-y-5">
+
+                        <div>
+                            <label for="currentPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Current Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="currentPassword"
+                                    name="currentPassword"
+                                    autocomplete="current-password"
+                                    placeholder="Enter your current password"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="newPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                                New Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="newPassword"
+                                    name="newPassword"
+                                    autocomplete="new-password"
+                                    placeholder="Enter a new password"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+
+                            <p class="text-xs text-muted mt-2">
+                                Use a strong password that you do not use on other websites.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Confirm New Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    autocomplete="new-password"
+                                    placeholder="Re-enter your new password"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button
+                                type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Update Password
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Notification Preferences -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Notification Preferences</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Choose which updates you would like to receive.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-5 sm:p-6">
+                    <input type="hidden" name="section" value="notifications">
+
+                    <div class="space-y-6">
+
+                        <!-- Job Alerts -->
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Job Recommendations</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Receive updates about jobs that may match your profile and skills.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="jobAlerts"
+                                    name="jobAlerts" {{PREF_jobAlerts}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                        <div class="border-t border-gray-100"></div>
+
+                        <!-- Application Updates -->
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Application Status Updates</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Receive notifications when a recruiter updates your application status.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="applicationUpdates"
+                                    name="applicationUpdates" {{PREF_applicationUpdates}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                        <div class="border-t border-gray-100"></div>
+
+                        <!-- Recruiter Messages -->
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Recruiter Messages</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Receive notifications when recruiters contact you through the platform.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="recruiterMessages"
+                                    name="recruiterMessages" {{PREF_recruiterMessages}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                        <div class="border-t border-gray-100"></div>
+
+                        <!-- Platform News -->
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">CareerConnect News and Tips</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Receive occasional platform announcements and career-related tips.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="platformNews"
+                                    name="platformNews" {{PREF_platformNews}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button
+                                type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Preferences
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Privacy Settings -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Privacy Settings</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Control how your profile is presented to recruiters.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-5 sm:p-6">
+                    <input type="hidden" name="section" value="privacy">
+
+                    <div class="space-y-6">
+
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Recruiter Profile Visibility</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Allow authorized recruiters to view your candidate profile.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="profileVisibility"
+                                    name="profileVisibility" {{PREF_profileVisibility}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                        <div class="border-t border-gray-100"></div>
+
+                        <div class="flex items-start justify-between gap-5">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Show Contact Details</h3>
+                                <p class="text-sm text-muted mt-1">
+                                    Allow authorized recruiters to see the contact information you provide.
+                                </p>
+                            </div>
+
+                            <input
+                                    type="checkbox"
+                                    id="contactVisibility"
+                                    name="contactVisibility" {{PREF_contactVisibility}}
+                                    class="mt-1 w-5 h-5 accent-indigo-600 shrink-0">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button
+                                type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Privacy Settings
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Account Actions -->
+            <section class="bg-white rounded-xl shadow-sm border border-red-100 mb-6">
+
+                <div class="p-5 sm:p-6 border-b border-red-100">
+                    <h2 class="text-xl font-bold text-red-600">Account Actions</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Manage your session or review account-related options.
+                    </p>
+                </div>
+
+                <div class="p-5 sm:p-6">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Sign Out</h3>
+                            <p class="text-sm text-muted mt-1">
+                                Sign out of your CareerConnect candidate account on this session.
+                            </p>
+                        </div>
+
+                        <form action="/logout" method="post">
+                            <button type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-sm">Logout</button>
+                        </form>
+
+                    </div>
+
+                    <div class="border-t border-gray-100 my-6"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Request Account Deletion</h3>
+                            <p class="text-sm text-muted mt-1">
+                                Account deletion is handled by the platform administrators.
+                            </p>
+                        </div>
+
+                        <span class="text-sm text-muted">Contact support to delete your account.</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            </main>
+
+    </div>
+    
+</div>
+
+<!-- Footer -->
+
+<footer class="mt-10 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+
+            <a href="../index.html" class="text-lg font-bold text-brand">
+                CareerConnect
+            </a>
+
+            <p class="text-sm text-muted text-center">
+                © 2026 CareerConnect. All rights reserved.
+            </p>
+
+            <div class="flex gap-4 text-sm text-muted">
+                <a href="../jobs.html" class="hover:text-brand">Browse Jobs</a>
+                <a href="dashboard.html" class="hover:text-brand">Dashboard</a>
+            </div>
+
+        </div>
+
+    </div>
+    
+</footer>
+
+</body>
+</html>

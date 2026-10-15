@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<nav class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between">
+            <a href="/candidate/dashboard.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+
+            <div class="hidden md:flex items-center gap-7">
+                <a href="/candidate/dashboard.html" class="text-gray-600 hover:text-brand">Dashboard</a>
+                <a href="/jobs.html" class="text-gray-600 hover:text-brand">Browse Jobs</a>
+                <a href="/candidate/applications.html" class="text-gray-600 hover:text-brand">My Applications</a>
+                <a href="/candidate/profile.html" class="text-brand font-semibold">My Profile</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:block text-right">
+                    <p class="text-sm font-semibold">Ajinkya Temak</p>
+                    <p class="text-xs text-muted">Candidate</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold">
+                    AT
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+        <aside class="lg:col-span-1">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                <div class="flex items-center gap-3 pb-5 border-b border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold text-lg">
+                        AT
+                    </div>
+                    <div>
+                        <h2 class="font-semibold">Ajinkya Temak</h2>
+                        <p class="text-sm text-muted">Job Seeker</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 space-y-2">
+                    <a href="/candidate/dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>▦</span><span>Dashboard</span>
+                    </a>
+                    <a href="/jobs.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>⌕</span><span>Browse Jobs</span>
+                    </a>
+                    <a href="/candidate/applications.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>▤</span><span>My Applications</span>
+                    </a>
+                    <a href="/candidate/saved-jobs.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>♡</span><span>Saved Jobs</span>
+                    </a>
+                    <a href="/candidate/profile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-50 text-brand font-semibold">
+                        <span>♙</span><span>My Profile</span>
+                    </a>
+                    <a href="/candidate/settings.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand">
+                        <span>⚙</span><span>Settings</span>
+                    </a>
+
+                    <form action="/logout" method="POST">
+                        <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 text-left">
+                            <span>⇥</span><span>Logout</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 mt-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold">Profile Completion</h3>
+                    <span class="text-sm font-bold text-brand">75%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-4">
+                    <div class="bg-brand h-2 rounded-full" style="width: 75%;"></div>
+                </div>
+                <p class="text-sm text-muted mt-3">
+                    Complete your profile to help recruiters learn more about you.
+                </p>
+                <p class="text-xs text-gray-500 mt-3">Sample completion percentage</p>
+            </div>
+        </aside>
+
+        <main class="lg:col-span-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold">My Profile</h1>
+                    <p class="text-muted mt-2">
+                        Manage your personal information and professional details.
+                    </p>
+                </div>
+                <a href="/jobs.html" class="inline-flex items-center justify-center bg-brand hover:bg-brandDark text-white px-5 py-3 rounded-lg font-semibold transition">
+                    Browse Jobs
+                </a>
+            </div>
+
+            <!-- PROFILE HEADER -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div class="w-20 h-20 rounded-full bg-indigo-100 text-brand flex items-center justify-center text-3xl font-bold">
+                        AT
+                    </div>
+
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold">Ajinkya Temak</h2>
+                        <p class="text-muted mt-1">Computer Engineering Student</p>
+
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-sm text-gray-600">
+                            <span>✉ ajinkya@example.com</span>
+                            <span>⌖ Pune, Maharashtra</span>
+                        </div>
+                    </div>
+
+                    <span class="self-start sm:self-center px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                        Profile Active
+                    </span>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-gray-100">
+                    <p class="text-sm text-muted leading-6">
+                        Final-year Computer Engineering student interested in software development. Familiar with Java, object-oriented programming, SQL, web technologies, and application development.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="flex items-center justify-between p-5 sm:p-6 border-b border-gray-100">
+                    <div>
+                        <h2 class="text-xl font-bold">Personal Information</h2>
+                        <p class="text-sm text-muted mt-1">Your basic contact details.</p>
+                    </div>
+                    <span class="text-xs font-semibold text-brand bg-indigo-50 px-3 py-1.5 rounded-full">
+                        Candidate Details
+                    </span>
+                </div>
+
+                <form action="/candidate/profile.html" method="post" class="p-5 sm:p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" value="Ajinkya Temak" required
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" value="ajinkya@example.com" readonly
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-gray-100 text-gray-500 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" value="" placeholder="Enter your phone number"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="location" class="block text-sm font-semibold text-gray-700 mb-2">Location</label>
+                            <input type="text" id="location" name="location" value="Pune, Maharashtra"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="linkedin" class="block text-sm font-semibold text-gray-700 mb-2">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" name="linkedin" value="" placeholder="https://linkedin.com/in/your-profile"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="portfolio" class="block text-sm font-semibold text-gray-700 mb-2">Portfolio / GitHub</label>
+                            <input type="url" id="portfolio" name="portfolio" value="" placeholder="Enter your portfolio or GitHub URL"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Personal Information
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PROFESSIONAL SUMMARY -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Professional Summary</h2>
+                    <p class="text-sm text-muted mt-1">Introduce yourself to recruiters.</p>
+                </div>
+
+                <form action="/candidate/profile.html" method="post" class="p-5 sm:p-6">
+                    <label for="summary" class="block text-sm font-semibold text-gray-700 mb-2">About Me</label>
+                    <textarea id="summary" name="summary" rows="5" placeholder="Write a short professional summary..."
+                              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand">Final-year Computer Engineering student with knowledge of Java, object-oriented programming, SQL, and web development. Interested in developing reliable software applications and expanding technical skills through practical projects.</textarea>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Summary
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EDUCATION -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Education</h2>
+                    <p class="text-sm text-muted mt-1">Add your academic qualifications.</p>
+                </div>
+
+                <form action="/candidate/profile.html" method="post" class="p-5 sm:p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="degree" class="block text-sm font-semibold text-gray-700 mb-2">Degree / Qualification</label>
+                            <input type="text" id="degree" name="degree" value="B.E. Computer Engineering"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="specialization" class="block text-sm font-semibold text-gray-700 mb-2">Specialization</label>
+                            <input type="text" id="specialization" name="specialization" value="Computer Engineering"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="college" class="block text-sm font-semibold text-gray-700 mb-2">College / University</label>
+                            <input type="text" id="college" name="college" value="Savitribai Phule Pune University"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="graduationYear" class="block text-sm font-semibold text-gray-700 mb-2">Graduation Year</label>
+                            <select id="graduationYear" name="graduationYear"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                                <option value="">Select Year</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cgpa" class="block text-sm font-semibold text-gray-700 mb-2">CGPA / Percentage</label>
+                            <input type="text" id="cgpa" name="cgpa" value="7.83 / 10"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="educationLevel" class="block text-sm font-semibold text-gray-700 mb-2">Education Level</label>
+                            <select id="educationLevel" name="educationLevel"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                                <option value="">Select Level</option>
+                                <option value="Bachelor's Degree" selected>Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="High School">High School</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Education
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TECHNICAL SKILLS -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Technical Skills</h2>
+                    <p class="text-sm text-muted mt-1">List the skills you want recruiters to notice.</p>
+                </div>
+
+                <form action="/candidate/profile.html" method="post" class="p-5 sm:p-6">
+                    <label for="skills" class="block text-sm font-semibold text-gray-700 mb-2">Skills</label>
+                    <textarea id="skills" name="skills" rows="3" placeholder="Enter skills separated by commas"
+                              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">Java, OOP, Collections, Exception Handling, Multithreading, SQL, DBMS, HTML, CSS, Tailwind CSS, Git, GitHub, Flutter, Dart</textarea>
+                    <p class="text-xs text-muted mt-2">Example: Java, SQL, HTML, CSS</p>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Skills
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Experience</h2>
+                    <p class="text-sm text-muted mt-1">Add internships, work experience, or relevant training.</p>
+                </div>
+
+                <form action="/candidate/profile.html" method="post" class="p-5 sm:p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="experienceType" class="block text-sm font-semibold text-gray-700 mb-2">Experience Type</label>
+                            <select id="experienceType" name="experienceType"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                                <option value="">Select Experience Type</option>
+                                <option value="Fresher">Fresher</option>
+                                <option value="Internship" selected>Internship</option>
+                                <option value="Full-Time Employment">Full-Time Employment</option>
+                                <option value="Part-Time Employment">Part-Time Employment</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="jobTitle" class="block text-sm font-semibold text-gray-700 mb-2">Job Title</label>
+                            <input type="text" id="jobTitle" name="jobTitle" value="Flutter Developer Intern"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="company" class="block text-sm font-semibold text-gray-700 mb-2">Company</label>
+                            <input type="text" id="company" name="company" value="Incubator Systems Pvt Ltd"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="duration" class="block text-sm font-semibold text-gray-700 mb-2">Duration</label>
+                            <input type="text" id="duration" name="duration" value="Jan 2025 – Feb 2025"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <label for="experienceDescription" class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                        <textarea id="experienceDescription" name="experienceDescription" rows="4"
+                                  placeholder="Describe your responsibilities and achievements..."
+                                  class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">Worked on a cross-platform mobile application called TravelSync using Flutter and Firebase. Contributed to responsive UI development and authentication and database integration.</textarea>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Save Experience
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RESUME -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                <div class="p-5 sm:p-6 border-b border-gray-100">
+                    <h2 class="text-xl font-bold">Resume</h2>
+                    <p class="text-sm text-muted mt-1">Upload the resume you want to use for job applications.</p>
+                </div>
+
+                <form action="#" method="post" enctype="multipart/form-data" class="p-5 sm:p-6">
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-indigo-50 text-brand flex items-center justify-center text-2xl">
+                            ⇧
+                        </div>
+
+                        <h3 class="font-semibold mt-4">Upload Your Resume</h3>
+                        <p class="text-sm text-muted mt-2">Choose a PDF or DOC/DOCX file from your device.</p>
+
+                        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"
+                               class="block w-full max-w-sm mx-auto mt-5 text-sm text-gray-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-brand file:font-semibold hover:file:bg-indigo-100">
+
+                        <p class="text-xs text-muted mt-3">File upload will be connected to the backend later.</p>
+                    </div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-700">Current Resume</p>
+                            <p class="text-sm text-muted mt-1">No resume uploaded in this static prototype.</p>
+                        </div>
+
+                        <button type="submit" class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold transition">
+                            Upload Resume
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SAVE ALL -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-sm text-muted">
+                    Save each section using its own Save button.
+                </p>
+                <button type="button" onclick="window.location.reload()"
+                        class="bg-brand hover:bg-brandDark text-white px-7 py-3 rounded-lg font-semibold transition">
+                    Refresh Profile
+                </button>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer class="mt-10 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <a href="/candidate/dashboard.html" class="text-lg font-bold text-brand">CareerConnect</a>
+            <p class="text-sm text-muted text-center">© 2026 CareerConnect. All rights reserved.</p>
+            <div class="flex gap-4 text-sm text-muted">
+                <a href="/jobs.html" class="hover:text-brand">Browse Jobs</a>
+                <a href="/candidate/dashboard.html" class="hover:text-brand">Dashboard</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

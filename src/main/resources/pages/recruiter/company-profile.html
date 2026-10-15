@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col">
+
+        <div class="px-6 py-6 border-b border-gray-100">
+            <a href="../index.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+            <p class="text-xs text-muted mt-1">Recruiter Dashboard</p>
+        </div>
+
+        <div class="px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                    {{COMPANY_INITIALS}}
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm">{{COMPANY_NAME}}</h3>
+                    <p class="text-xs text-muted mt-1">Recruiter Account</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2">
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+                <span>▦</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+                <span>▤</span>
+                <span class="font-medium">My Job Postings</span>
+            </a>
+
+            <a href="post-job.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+                <span>＋</span>
+                <span class="font-medium">Post a Job</span>
+            </a>
+
+            <a href="applicants.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+                <span>♙</span>
+                <span class="font-medium">Applicants</span>
+            </a>
+
+            <a href="company-profile.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-50 text-brand">
+                <span>▣</span>
+                <span class="font-semibold">Company Profile</span>
+            </a>
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+                <span>⚙</span>
+                <span class="font-medium">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="p-4 border-t border-gray-100">
+            <form action="/logout" method="post">
+                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50">
+                    <span>↪</span>
+                    <span class="font-medium">Logout</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0">
+
+        <!-- TOP NAVBAR -->
+        <header class="bg-white border-b border-gray-200 px-5 md:px-8 py-4">
+            <div class="flex items-center justify-between gap-4">
+
+                <div>
+                    <p class="text-sm text-muted">Recruiter / Company Profile</p>
+                    <h1 class="text-xl md:text-2xl font-bold mt-1">Company Profile</h1>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="#preview" class="hidden sm:block border border-gray-200 rounded-lg px-4 py-2 text-sm font-medium hover:bg-gray-50">Preview Profile</a>
+
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                        {{RECRUITER_INITIALS}}
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- PAGE BODY -->
+        <div class="p-5 md:p-8 max-w-6xl mx-auto">
+
+            {{MESSAGE}}
+
+            <!-- INTRO -->
+            <section class="mb-7">
+                <h2 class="text-2xl font-bold">Manage your company information</h2>
+                <p class="text-muted mt-2">
+                    Keep your company profile up to date so candidates can learn more about your organization.
+                </p>
+            </section>
+
+            <!-- PROFILE COMPLETION -->
+            <section class="bg-white rounded-2xl border border-gray-200 p-5 md:p-6 mb-7">
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg">Profile completion</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Complete your company details to build a more informative profile.
+                        </p>
+                    </div>
+
+                    <span class="text-brand font-bold text-lg">{{COMPLETION}}% complete</span>
+                </div>
+
+                <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                    <div class="bg-brand h-3 rounded-full" style="width: {{COMPLETION}}%;"></div>
+                </div>
+
+                <p class="text-xs text-muted mt-3">
+                    Based on how many of the key fields below are filled in.
+                </p>
+
+            </section>
+
+            <!-- COMPANY PROFILE FORM -->
+            <form action="company-profile.html" method="post" class="space-y-7">
+
+                <!-- COMPANY BRANDING -->
+                <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+
+                    <div class="px-5 md:px-7 py-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold">Company Branding</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Add your company name and logo.
+                        </p>
+                    </div>
+
+                    <div class="p-5 md:p-7">
+
+                        <div class="flex flex-col md:flex-row gap-6 md:items-center">
+
+                            <!-- LOGO PREVIEW -->
+                            <div class="w-24 h-24 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-brand text-3xl font-bold">
+                                {{COMPANY_INITIALS}}
+                            </div>
+
+                            <div class="flex-1">
+
+                                <p class="text-sm font-semibold mb-1">Company logo</p>
+                                <p class="text-xs text-muted">
+                                    Your logo is shown as the initials of your company name. Image upload is not available yet.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-7">
+                            <label for="companyName" class="block text-sm font-semibold mb-2">
+                                Company name <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="companyName"
+                                    name="companyName"
+                                    value="{{F_companyName}}"
+                                    required
+                                    placeholder="Enter company name"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div class="mt-5">
+                            <label for="tagline" class="block text-sm font-semibold mb-2">
+                                Company tagline
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="tagline"
+                                    name="tagline"
+                                    value="{{F_tagline}}"
+                                    placeholder="Write a short company tagline"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                            <p class="text-xs text-muted mt-2">
+                                A short sentence describing what makes your company unique.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ABOUT COMPANY -->
+                <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+
+                    <div class="px-5 md:px-7 py-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold">About the Company</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Tell candidates about your organization and its work.
+                        </p>
+                    </div>
+
+                    <div class="p-5 md:p-7 space-y-5">
+
+                        <div>
+                            <label for="description" class="block text-sm font-semibold mb-2">
+                                Company description <span class="text-red-500">*</span>
+                            </label>
+
+                            <textarea
+                                    id="description"
+                                    name="description"
+                                    rows="6"
+                                    required
+                                    placeholder="Describe your company, products, services, culture and mission..."
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">{{F_description}}</textarea>
+
+                            <p class="text-xs text-muted mt-2">
+                                Describe what your company does, its culture, and what candidates can expect.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                            <div>
+                                <label for="industry" class="block text-sm font-semibold mb-2">
+                                    Industry
+                                </label>
+
+                                <select
+                                        id="industry"
+                                        name="industry"
+                                        class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                                    <option value="">Select industry</option>
+                                    <option>Information Technology</option>
+                                    <option>Software Development</option>
+                                    <option>Banking and Finance</option>
+                                    <option>Healthcare</option>
+                                    <option>Education</option>
+                                    <option>Manufacturing</option>
+                                    <option>Automotive</option>
+                                    <option>Telecommunications</option>
+                                    <option>Retail and E-commerce</option>
+                                    <option>Other</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="companySize" class="block text-sm font-semibold mb-2">
+                                    Company size
+                                </label>
+
+                                <select
+                                        id="companySize"
+                                        name="companySize"
+                                        class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                                    <option value="">Select company size</option>
+                                    <option>1–10 employees</option>
+                                    <option>11–50 employees</option>
+                                    <option>51–200 employees</option>
+                                    <option>201–500 employees</option>
+                                    <option>501–1,000 employees</option>
+                                    <option>1,001–5,000 employees</option>
+                                    <option>5,000+ employees</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="founded" class="block text-sm font-semibold mb-2">
+                                    Founded year
+                                </label>
+
+                                <input
+                                        type="number"
+                                        id="founded"
+                                        name="founded"
+                                    value="{{F_founded}}"
+                                        min="1800"
+                                        max="2100"
+                                        placeholder="e.g. 2015"
+                                        class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                            </div>
+
+                            <div>
+                                <label for="companyType" class="block text-sm font-semibold mb-2">
+                                    Company type
+                                </label>
+
+                                <select
+                                        id="companyType"
+                                        name="companyType"
+                                        class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                                    <option value="">Select company type</option>
+                                    <option>Private</option>
+                                    <option>Public</option>
+                                    <option>Startup</option>
+                                    <option>Non-profit</option>
+                                    <option>Government</option>
+                                    <option>Partnership</option>
+                                    <option>Other</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- WEBSITE AND SOCIAL LINKS -->
+                <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+
+                    <div class="px-5 md:px-7 py-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold">Website & Social Links</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Help candidates discover more about your company.
+                        </p>
+                    </div>
+
+                    <div class="p-5 md:p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="website" class="block text-sm font-semibold mb-2">
+                                Company website
+                            </label>
+
+                            <input
+                                    type="url"
+                                    id="website"
+                                    name="website"
+                                    value="{{F_website}}"
+                                    placeholder="https://www.example.com"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="linkedin" class="block text-sm font-semibold mb-2">
+                                LinkedIn company page
+                            </label>
+
+                            <input
+                                    type="url"
+                                    id="linkedin"
+                                    name="linkedin"
+                                    value="{{F_linkedin}}"
+                                    placeholder="https://www.linkedin.com/company/..."
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="facebook" class="block text-sm font-semibold mb-2">
+                                Facebook page
+                            </label>
+
+                            <input
+                                    type="url"
+                                    id="facebook"
+                                    name="facebook"
+                                    value="{{F_facebook}}"
+                                    placeholder="https://www.facebook.com/..."
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="twitter" class="block text-sm font-semibold mb-2">
+                                X / Twitter profile
+                            </label>
+
+                            <input
+                                    type="url"
+                                    id="twitter"
+                                    name="twitter"
+                                    value="{{F_twitter}}"
+                                    placeholder="https://x.com/..."
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- LOCATION -->
+                <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+
+                    <div class="px-5 md:px-7 py-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold">Company Location</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Add your company's primary office location.
+                        </p>
+                    </div>
+
+                    <div class="p-5 md:p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="country" class="block text-sm font-semibold mb-2">
+                                Country
+                            </label>
+
+                            <select
+                                    id="country"
+                                    name="country"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+
+                                <option value="">Select country</option>
+                                <option>India</option>
+                                <option>United States</option>
+                                <option>United Kingdom</option>
+                                <option>Canada</option>
+                                <option>Australia</option>
+                                <option>Germany</option>
+                                <option>Other</option>
+
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="state" class="block text-sm font-semibold mb-2">
+                                State
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="state"
+                                    name="state"
+                                    value="{{F_state}}"
+                                    placeholder="Enter state"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="city" class="block text-sm font-semibold mb-2">
+                                City
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    value="{{F_city}}"
+                                    placeholder="Enter city"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="postalCode" class="block text-sm font-semibold mb-2">
+                                Postal code
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="postalCode"
+                                    name="postalCode"
+                                    value="{{F_postalCode}}"
+                                    placeholder="Enter postal code"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="address" class="block text-sm font-semibold mb-2">
+                                Office address
+                            </label>
+
+                            <textarea
+                                    id="address"
+                                    name="address"
+                                    rows="3"
+                                    placeholder="Enter your office address"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">{{F_address}}</textarea>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- CONTACT DETAILS -->
+                <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+
+                    <div class="px-5 md:px-7 py-5 border-b border-gray-100">
+                        <h3 class="text-lg font-bold">Recruitment Contact Details</h3>
+                        <p class="text-sm text-muted mt-1">
+                            Provide contact information for recruitment-related communication.
+                        </p>
+                    </div>
+
+                    <div class="p-5 md:p-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="contactName" class="block text-sm font-semibold mb-2">
+                                Contact person
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="contactName"
+                                    name="contactName"
+                                    value="{{F_contactName}}"
+                                    placeholder="Enter contact person's name"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="designation" class="block text-sm font-semibold mb-2">
+                                Designation
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="designation"
+                                    name="designation"
+                                    value="{{F_designation}}"
+                                    placeholder="e.g. HR Manager"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="contactEmail" class="block text-sm font-semibold mb-2">
+                                Contact email
+                            </label>
+
+                            <input
+                                    type="email"
+                                    id="contactEmail"
+                                    name="contactEmail"
+                                    value="{{F_contactEmail}}"
+                                    placeholder="recruitment@example.com"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold mb-2">
+                                Contact phone
+                            </label>
+
+                            <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    value="{{F_phone}}"
+                                    placeholder="Enter contact number"
+                                    class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-brand">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- FORM ACTIONS -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-5 md:p-6 flex flex-col sm:flex-row justify-between gap-4">
+
+                    <p class="text-xs text-muted self-center">Fields marked * are required.</p>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+
+                        <a href="dashboard.html"
+                           class="text-center border border-gray-300 rounded-xl px-6 py-3 font-semibold text-gray-700 hover:bg-gray-50">
+                            Cancel
+                        </a>
+
+                        <button
+                                type="reset"
+                                class="border border-gray-300 rounded-xl px-6 py-3 font-semibold text-gray-700 hover:bg-gray-50">
+                            Reset Form
+                        </button>
+
+                        <button
+                                type="submit"
+                                class="bg-brand text-white rounded-xl px-6 py-3 font-semibold hover:bg-brandDark">
+                            Save Changes
+                        </button>
+
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- PROFILE PREVIEW CARD -->
+            <section id="preview" class="mt-8 bg-indigo-50 border border-indigo-100 rounded-2xl p-5 md:p-6">
+
+                <div class="flex items-start gap-4">
+
+                    <div class="w-14 h-14 rounded-xl bg-white border border-indigo-100 flex items-center justify-center text-brand text-xl font-bold shrink-0">
+                        {{COMPANY_INITIALS}}
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold">{{COMPANY_NAME}}</h3>
+                        <p class="text-sm text-muted mt-1">{{PREVIEW_META}}</p>
+                        <p class="text-sm text-gray-700 mt-3 leading-relaxed">{{PREVIEW_TEXT}}</p>
+                        <span class="inline-block mt-3 text-xs font-semibold bg-white text-brand border border-indigo-100 rounded-full px-3 py-1">
+                            Preview of your saved profile
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="text-center text-sm text-muted py-8">
+                © 2026 CareerConnect. All rights reserved.
+            </footer>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-100 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex w-64 bg-white border-r border-slate-200 flex-col">
+
+        <div class="px-6 py-6 border-b border-slate-100">
+            <a href="../index.html" class="text-2xl font-extrabold text-brand">
+                CareerConnect
+            </a>
+            <p class="text-xs text-muted mt-1">Administration Panel</p>
+        </div>
+
+        <!-- ADMIN PROFILE -->
+        <div class="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                {{ADMIN_INITIALS}}
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-sm">{{ADMIN_NAME}}</h3>
+                <p class="text-xs text-muted">Platform Admin</p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="flex-1 px-4 py-5 space-y-1">
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>▦</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+
+            <a href="users.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>♙</span>
+                <span class="font-medium">Manage Users</span>
+            </a>
+
+            <a href="recruiters.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>♧</span>
+                <span class="font-medium">Manage Recruiters</span>
+            </a>
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>▤</span>
+                <span class="font-medium">Manage Jobs</span>
+            </a>
+
+            <a href="reports.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100">
+                <span>▥</span>
+                <span class="font-medium">Reports & Analytics</span>
+            </a>
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-50 text-brand">
+                <span>⚙</span>
+                <span class="font-semibold">Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="p-4 border-t border-slate-100">
+            <form action="/logout" method="post"><button type="submit"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50">
+                    <span>↪</span> <span class="font-medium">Logout</span></button></form>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0">
+
+        <!-- TOPBAR -->
+        <header class="bg-white border-b border-slate-200 px-5 md:px-8 py-5 flex items-center justify-between">
+
+            <div>
+                <h1 class="text-2xl font-bold">Admin Settings</h1>
+                <p class="text-sm text-muted mt-1">
+                    Manage your administrator account and platform preferences.
+                </p>
+            </div>
+
+            <div class="w-10 h-10 rounded-full bg-indigo-100 text-brand flex items-center justify-center font-bold">
+                {{ADMIN_INITIALS}}
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <div class="p-5 md:p-8 max-w-5xl mx-auto space-y-8">
+
+            {{MESSAGE}}
+
+            <!-- ACCOUNT PROFILE -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-100">
+                    <h2 class="text-lg font-bold">Administrator Profile</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Update your basic administrator account information.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-6 space-y-5">
+                    <input type="hidden" name="section" value="profile">
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-indigo-100 text-brand flex items-center justify-center text-2xl font-bold">
+                            {{ADMIN_INITIALS}}
+                        </div>
+
+                        <div>
+                            <p class="font-semibold">{{ADMIN_NAME}}</p>
+                            <p class="text-sm text-muted">Platform Administrator</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="adminName" class="block text-sm font-medium mb-2">
+                                Full Name
+                            </label>
+                            <input type="text"
+                                   id="adminName"
+                                   name="adminName"
+                                   value="{{ADMIN_NAME_VALUE}}"
+                                   class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="adminEmail" class="block text-sm font-medium mb-2">
+                                Email Address
+                            </label>
+                            <input type="email"
+                                   id="adminEmail"
+                                   name="adminEmail"
+                                   value="{{ADMIN_EMAIL}}" readonly
+                                   class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label for="adminPhone" class="block text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" id="adminPhone" name="adminPhone" maxlength="15" value="{{ADMIN_PHONE}}"
+                               class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Account Role</label>
+                        <input type="text"
+                               value="Platform Administrator"
+                               readonly
+                               class="w-full border border-slate-200 bg-slate-50 text-slate-500 rounded-lg px-4 py-3">
+                        <p class="text-xs text-muted mt-2">
+                            Your email and role cannot be changed from this page.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold">
+                            Save Profile
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- CHANGE PASSWORD -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-100">
+                    <h2 class="text-lg font-bold">Change Password</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Update your password to help protect your administrator account.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-6 space-y-5">
+                    <input type="hidden" name="section" value="password">
+
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium mb-2">
+                            Current Password
+                        </label>
+                        <input type="password"
+                               id="currentPassword"
+                               name="currentPassword"
+                               placeholder="Enter current password"
+                               class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="newPassword" class="block text-sm font-medium mb-2">
+                                New Password
+                            </label>
+                            <input type="password"
+                                   id="newPassword"
+                                   name="newPassword"
+                                   placeholder="Enter new password"
+                                   class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium mb-2">
+                                Confirm New Password
+                            </label>
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   placeholder="Confirm new password"
+                                   class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+
+                    </div>
+
+                    <p class="text-xs text-muted">
+                        Use a strong password. Password verification and secure storage must be implemented on the backend.
+                    </p>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold">
+                            Update Password
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- NOTIFICATION PREFERENCES -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-100">
+                    <h2 class="text-lg font-bold">Notification Preferences</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Choose which platform events you would like to be notified about.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-6 space-y-5">
+                    <input type="hidden" name="section" value="notifications">
+
+                    <label class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="font-semibold text-sm">New Recruiter Registrations</p>
+                            <p class="text-sm text-muted mt-1">
+                                Receive notifications when a recruiter registers.
+                            </p>
+                        </div>
+
+                        <input type="checkbox"
+                               name="recruiterNotifications"
+                               {{NOTIFY_RECRUITERS}}
+                               class="mt-1 w-5 h-5 accent-indigo-600">
+                    </label>
+
+                    <div class="border-t border-slate-100"></div>
+
+                    <label class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="font-semibold text-sm">Jobs Awaiting Approval</p>
+                            <p class="text-sm text-muted mt-1">
+                                Receive notifications when job postings need moderation.
+                            </p>
+                        </div>
+
+                        <input type="checkbox"
+                               name="jobNotifications"
+                               {{NOTIFY_JOBS}}
+                               class="mt-1 w-5 h-5 accent-indigo-600">
+                    </label>
+
+                    <div class="border-t border-slate-100"></div>
+
+                    <label class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="font-semibold text-sm">Platform Activity Reports</p>
+                            <p class="text-sm text-muted mt-1">
+                                Receive periodic summaries of platform activity.
+                            </p>
+                        </div>
+
+                        <input type="checkbox"
+                               name="reportNotifications"
+                               {{NOTIFY_REPORTS}}
+                               class="mt-1 w-5 h-5 accent-indigo-600">
+                    </label>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold">
+                            Save Preferences
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- PLATFORM PREFERENCES -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-100">
+                    <h2 class="text-lg font-bold">Platform Preferences</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Configure general preferences for the recruitment platform.
+                    </p>
+                </div>
+
+                <form action="settings.html" method="post" class="p-6 space-y-6">
+                    <input type="hidden" name="section" value="platform">
+
+                    <div>
+                        <label for="platformName" class="block text-sm font-medium mb-2">
+                            Platform Name
+                        </label>
+                        <input type="text"
+                               id="platformName"
+                               name="platformName"
+                               value="{{PLATFORM_NAME}}"
+                               class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+
+                    <div>
+                        <label for="supportEmail" class="block text-sm font-medium mb-2">
+                            Support Email
+                        </label>
+                        <input type="email"
+                               id="supportEmail"
+                               name="supportEmail"
+                               placeholder="Enter support email" value="{{SUPPORT_EMAIL}}"
+                               class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+
+                    <div>
+                        <label for="jobApproval" class="block text-sm font-medium mb-2">
+                            Job Posting Approval
+                        </label>
+
+                        <select id="jobApproval"
+                                name="jobApproval"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+
+                            <option value="manual" {{APPROVAL_MANUAL}}>Require Admin Approval</option>
+                            <option value="automatic" {{APPROVAL_AUTO}}>Allow Automatic Publishing</option>
+
+                        </select>
+
+                        <p class="text-xs text-muted mt-2">
+                            Saved to the database. Enforcing approval on new jobs needs an approve action on the admin jobs page, which is not built yet.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="bg-brand hover:bg-brandDark text-white px-6 py-3 rounded-lg font-semibold">
+                            Save Platform Settings
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- DANGER ZONE -->
+            <section class="bg-white rounded-xl border border-red-200 overflow-hidden">
+
+                <div class="p-6 border-b border-red-100">
+                    <h2 class="text-lg font-bold text-red-600">Danger Zone</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Sensitive account actions.
+                    </p>
+                </div>
+
+                <div class="p-6 space-y-5">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                        <div>
+                            <h3 class="font-semibold">Sign Out</h3>
+                            <p class="text-sm text-muted mt-1">
+                                End your current administrator session.
+                            </p>
+                        </div>
+
+                        <form action="/logout" method="post">
+                            <button type="submit" class="text-center border border-slate-300 hover:bg-slate-50 px-5 py-2.5 rounded-lg font-semibold text-sm">Logout</button>
+                        </form>
+
+                    </div>
+
+                    <div class="border-t border-slate-100"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                        <div>
+                            <h3 class="font-semibold">Delete Administrator Account</h3>
+                            <p class="text-sm text-muted mt-1">
+                                Account deletion should require authorization and safeguards.
+                            </p>
+                        </div>
+
+                        <span class="text-sm text-muted">Contact the database owner to remove an administrator.</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-gray-200 hidden lg:flex flex-col">
+
+        <div class="h-20 flex items-center px-6 border-b border-gray-100">
+            <a href="../index.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+        </div>
+
+        <div class="p-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-brand
+                            flex items-center justify-center font-bold text-lg">
+                    TN
+                </div>
+
+                <div>
+                    <h2 class="font-semibold text-gray-800">
+                        TechNova Solutions
+                    </h2>
+
+                    <p class="text-xs text-muted">
+                        Recruiter Account
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-2">
+
+            <p class="px-3 pt-2 pb-3 text-xs font-semibold uppercase
+                      tracking-wider text-gray-400">
+                Main Menu
+            </p>
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>▤</span>
+                <span>My Job Postings</span>
+            </a>
+
+            <a href="post-job.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      bg-blue-50 text-brand font-semibold">
+                <span>＋</span>
+                <span>Post a Job</span>
+            </a>
+
+            <a href="applicants.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>♙</span>
+                <span>Applicants</span>
+            </a>
+
+            <a href="company-profile.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>▣</span>
+                <span>Company Profile</span>
+            </a>
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-gray-100">
+
+            <form action="/logout" method="post">
+
+                <button
+                        type="submit"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl
+                               text-gray-600 hover:bg-red-50 hover:text-red-600
+                               text-left">
+
+                    <span>⇦</span>
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 min-w-0">
+
+        <!-- TOP NAVBAR -->
+        <header class="h-20 bg-white border-b border-gray-200
+                       flex items-center justify-between px-5 md:px-8">
+
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-dark">
+                    Post a Job
+                </h1>
+
+                <p class="text-sm text-muted mt-1 hidden sm:block">
+                    Create or update an opportunity for candidates.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <button
+                        type="button"
+                        class="relative w-10 h-10 rounded-full bg-gray-50
+                               hover:bg-gray-100 flex items-center
+                               justify-center text-xl text-gray-600">
+
+                    ♧
+
+                    <span class="absolute top-2 right-2 w-2 h-2
+                                 bg-red-500 rounded-full"></span>
+
+                </button>
+
+                <div class="flex items-center gap-3">
+
+                    <div class="hidden sm:block text-right">
+                        <p class="text-sm font-semibold text-gray-800">
+                            Rahul Sharma
+                        </p>
+
+                        <p class="text-xs text-muted">
+                            Recruiter
+                        </p>
+                    </div>
+
+                    <div class="w-10 h-10 rounded-full bg-brand text-white
+                                flex items-center justify-center font-semibold">
+                        RS
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE BODY -->
+        <main class="p-5 md:p-8 max-w-6xl mx-auto">
+
+            <!-- BREADCRUMB -->
+            <div class="flex items-center gap-2 text-sm text-muted mb-6">
+
+                <a href="dashboard.html" class="hover:text-brand">
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="jobs.html" class="hover:text-brand">
+                    My Job Postings
+                </a>
+
+                <span>/</span>
+
+                <span class="text-brand font-medium">
+                    Post a Job
+                </span>
+
+            </div>
+
+
+            <!-- PAGE HEADING -->
+            <section class="mb-8">
+
+                <h2 id="form-heading" class="text-2xl font-bold text-dark">
+                    Create a New Job Posting
+                </h2>
+
+                <p id="form-description" class="text-muted mt-2">
+                    Provide the details below to create your job listing.
+                </p>
+
+            </section>
+
+
+            <!-- JOB FORM -->
+            <form action="/recruiter/jobs/create" method="post">
+
+                <!-- Hidden field used when editing an existing job -->
+                <input type="hidden" id="job-id" name="jobId" value="">
+
+
+                <!-- JOB INFORMATION -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm mb-6">
+
+                    <div class="p-6 border-b border-gray-100">
+
+                        <h3 class="text-lg font-bold text-dark">
+                            Job Information
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Enter the basic information about this position.
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Job Title -->
+                        <div class="md:col-span-2">
+
+                            <label for="job-title"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Job Title <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="job-title"
+                                    name="jobTitle"
+                                    maxlength="150"
+                                    placeholder="e.g. Java Developer"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- Company Name -->
+                        <div class="md:col-span-2">
+
+                            <label for="company-name"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Company Name <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="company-name"
+                                    name="companyName"
+                                    maxlength="150"
+                                    placeholder="e.g. TechNova Solutions"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- Department -->
+                        <div>
+
+                            <label for="department"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Department
+
+                            </label>
+
+                            <select
+                                    id="department"
+                                    name="department"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="">Select Department</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="it">IT</option>
+                                <option value="design">Design</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="sales">Sales</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="finance">Finance</option>
+                                <option value="other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Employment Type -->
+                        <div>
+
+                            <label for="employment-type"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Employment Type <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <select
+                                    id="employment-type"
+                                    name="employmentType"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="">Select Employment Type</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="internship">Internship</option>
+                                <option value="contract">Contract</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Work Mode -->
+                        <div>
+
+                            <label for="work-mode"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Work Mode <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <select
+                                    id="work-mode"
+                                    name="workMode"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="">Select Work Mode</option>
+                                <option value="onsite">On-site</option>
+                                <option value="remote">Remote</option>
+                                <option value="hybrid">Hybrid</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Experience -->
+                        <div>
+
+                            <label for="experience"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Required Experience <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <select
+                                    id="experience"
+                                    name="experience"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="">Select Experience</option>
+                                <option value="fresher">Fresher</option>
+                                <option value="0-1">0–1 Years</option>
+                                <option value="1-3">1–3 Years</option>
+                                <option value="3-5">3–5 Years</option>
+                                <option value="5-8">5–8 Years</option>
+                                <option value="8+">8+ Years</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Number of Vacancies -->
+                        <div>
+
+                            <label for="vacancies"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Number of Vacancies
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="number"
+                                    id="vacancies"
+                                    name="vacancies"
+                                    min="1"
+                                    value="1"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LOCATION AND SALARY -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm mb-6">
+
+                    <div class="p-6 border-b border-gray-100">
+
+                        <h3 class="text-lg font-bold text-dark">
+                            Location and Compensation
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Specify where the job is based and its salary range.
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Country -->
+                        <div>
+
+                            <label for="country"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Country <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="country"
+                                    name="country"
+                                    value="India"
+                                    maxlength="100"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- State -->
+                        <div>
+
+                            <label for="state"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                State
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="state"
+                                    name="state"
+                                    maxlength="100"
+                                    placeholder="e.g. Maharashtra"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- City -->
+                        <div>
+
+                            <label for="city"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                City <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    maxlength="100"
+                                    placeholder="e.g. Pune"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- Salary Currency -->
+                        <div>
+
+                            <label for="currency"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Salary Currency
+
+                            </label>
+
+                            <select
+                                    id="currency"
+                                    name="currency"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="INR">INR (₹)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Minimum Salary -->
+                        <div>
+
+                            <label for="salary-min"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Minimum Salary
+
+                            </label>
+
+                            <input
+                                    type="number"
+                                    id="salary-min"
+                                    name="salaryMin"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="e.g. 400000"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                            <p class="text-xs text-muted mt-2">
+                                Enter the annual amount in the selected currency.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Maximum Salary -->
+                        <div>
+
+                            <label for="salary-max"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Maximum Salary
+
+                            </label>
+
+                            <input
+                                    type="number"
+                                    id="salary-max"
+                                    name="salaryMax"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="e.g. 600000"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                            <p class="text-xs text-muted mt-2">
+                                Leave blank if the salary is not specified.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Salary Negotiable -->
+                        <div class="md:col-span-2">
+
+                            <label class="flex items-center gap-3 text-sm
+                                          text-gray-700">
+
+                                <input
+                                        type="checkbox"
+                                        id="salary-negotiable"
+                                        name="salaryNegotiable"
+                                        value="yes"
+                                        class="w-4 h-4 rounded border-gray-300
+                                               text-brand focus:ring-brand">
+
+                                Salary is negotiable
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- JOB DESCRIPTION -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm mb-6">
+
+                    <div class="p-6 border-b border-gray-100">
+
+                        <h3 class="text-lg font-bold text-dark">
+                            Job Description
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Explain the role and what the successful candidate
+                            will be expected to do.
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-6 space-y-6">
+
+                        <!-- Job Summary -->
+                        <div>
+
+                            <label for="summary"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Short Summary
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <textarea
+                                    id="summary"
+                                    name="summary"
+                                    rows="3"
+                                    required
+                                    placeholder="Write a short introduction to this position..."
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none resize-y
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100"></textarea>
+
+                        </div>
+
+
+                        <!-- Responsibilities -->
+                        <div>
+
+                            <label for="responsibilities"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Responsibilities
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <textarea
+                                    id="responsibilities"
+                                    name="responsibilities"
+                                    rows="5"
+                                    required
+                                    placeholder="Describe the main responsibilities of the role..."
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none resize-y
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100"></textarea>
+
+                            <p class="text-xs text-muted mt-2">
+                                You can enter each responsibility on a separate line.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Requirements -->
+                        <div>
+
+                            <label for="requirements"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Requirements
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <textarea
+                                    id="requirements"
+                                    name="requirements"
+                                    rows="5"
+                                    required
+                                    placeholder="List the qualifications, experience, and skills required..."
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none resize-y
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100"></textarea>
+
+                        </div>
+
+
+                        <!-- Preferred Qualifications -->
+                        <div>
+
+                            <label for="preferred"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Preferred Qualifications
+
+                            </label>
+
+                            <textarea
+                                    id="preferred"
+                                    name="preferred"
+                                    rows="3"
+                                    placeholder="Mention any additional or preferred qualifications..."
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none resize-y
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SKILLS AND EDUCATION -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm mb-6">
+
+                    <div class="p-6 border-b border-gray-100">
+
+                        <h3 class="text-lg font-bold text-dark">
+                            Skills and Education
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Add the skills and education expected from applicants.
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Required Skills -->
+                        <div class="md:col-span-2">
+
+                            <label for="skills"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Required Skills
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="skills"
+                                    name="skills"
+                                    required
+                                    placeholder="e.g. Java, SQL, OOP, HTML, CSS"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                            <p class="text-xs text-muted mt-2">
+                                Separate skills with commas.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Education -->
+                        <div>
+
+                            <label for="education"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Minimum Education
+
+                            </label>
+
+                            <select
+                                    id="education"
+                                    name="education"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="">Select Education</option>
+                                <option value="high-school">High School</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="doctorate">Doctorate</option>
+                                <option value="any">Any</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Eligible Degrees -->
+                        <div>
+
+                            <label for="degrees"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Preferred Degrees
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="degrees"
+                                    name="degrees"
+                                    maxlength="255"
+                                    placeholder="e.g. BE, BTech, BSc Computer Science"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- APPLICATION SETTINGS -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm mb-6">
+
+                    <div class="p-6 border-b border-gray-100">
+
+                        <h3 class="text-lg font-bold text-dark">
+                            Application Settings
+                        </h3>
+
+                        <p class="text-sm text-muted mt-1">
+                            Set the application deadline and publishing status.
+                        </p>
+
+                    </div>
+
+
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Application Deadline -->
+                        <div>
+
+                            <label for="deadline"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Application Deadline
+                                <span class="text-red-500">*</span>
+
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="deadline"
+                                    name="deadline"
+                                    required
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                        </div>
+
+
+                        <!-- Job Status -->
+                        <div>
+
+                            <label for="job-status"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Publishing Status
+
+                            </label>
+
+                            <select
+                                    id="job-status"
+                                    name="jobStatus"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 bg-white outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                                <option value="draft">Save as Draft</option>
+                                <option value="active">Publish Job</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Contact Email -->
+                        <div class="md:col-span-2">
+
+                            <label for="contact-email"
+                                   class="block text-sm font-semibold
+                                          text-gray-700 mb-2">
+
+                                Application Contact Email
+
+                            </label>
+
+                            <input
+                                    type="email"
+                                    id="contact-email"
+                                    name="contactEmail"
+                                    maxlength="150"
+                                    placeholder="e.g. careers@company.com"
+                                    class="w-full border border-gray-200 rounded-xl
+                                           px-4 py-3 outline-none
+                                           focus:border-brand focus:ring-2
+                                           focus:ring-blue-100">
+
+                            <p class="text-xs text-muted mt-2">
+                                Optional. Candidates may use this address for
+                                recruitment-related queries.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORM ACTIONS -->
+                <section class="bg-white rounded-2xl border border-gray-100
+                                shadow-sm p-6">
+
+                    <div class="flex flex-col sm:flex-row
+                                sm:items-center sm:justify-between gap-4">
+
+                        <p class="text-sm text-muted">
+
+                            Fields marked with
+                            <span class="text-red-500 font-semibold">*</span>
+                            are required.
+
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+
+                            <a href="jobs.html"
+                               class="inline-flex items-center justify-center
+                                      border border-gray-200 rounded-xl
+                                      px-6 py-3 font-semibold text-gray-700
+                                      hover:bg-gray-50 transition">
+
+                                Cancel
+
+                            </a>
+
+                            <button
+                                    type="reset"
+                                    class="inline-flex items-center justify-center
+                                           border border-gray-200 rounded-xl
+                                           px-6 py-3 font-semibold text-gray-700
+                                           hover:bg-gray-50 transition">
+
+                                Clear Form
+
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="inline-flex items-center justify-center
+                                           bg-brand hover:bg-brandDark text-white
+                                           rounded-xl px-6 py-3 font-semibold
+                                           shadow-sm transition">
+
+                                <span id="submit-button-text">Save Job</span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+
+            <!-- BACKEND STATUS NOTICE -->
+            <div class="mt-6 bg-blue-50 border border-blue-100
+                        rounded-xl p-4 flex gap-3">
+
+                <span class="text-brand text-xl">ⓘ</span>
+
+                <p class="text-sm text-blue-800">
+                    Job postings are connected to the CareerConnect Java backend.
+                    You can create new jobs and manage your existing postings.
+                </p>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="text-center text-sm text-gray-400 py-8">
+
+                © 2026 CareerConnect. All rights reserved.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{JOB_TITLE}} | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind custom configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .content-card {
+            transition: box-shadow 0.25s ease;
+        }
+
+        .content-card:hover {
+            box-shadow: 0 10px 30px rgba(23, 32, 51, 0.07);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-dark">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-xl font-bold text-white">
+                C
+            </div>
+
+            <span class="text-2xl font-extrabold tracking-tight text-dark">
+                Career<span class="text-brand">Connect</span>
+            </span>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+            <a href="index.html" class="font-medium text-slate-600 hover:text-brand">
+                Home
+            </a>
+
+            <a href="jobs.html" class="font-medium text-slate-600 hover:text-brand">
+                Find Jobs
+            </a>
+
+            <a href="index.html#about" class="font-medium text-slate-600 hover:text-brand">
+                About Us
+            </a>
+
+            <a href="index.html#contact" class="font-medium text-slate-600 hover:text-brand">
+                Contact
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="login.html"
+               class="hidden rounded-lg px-4 py-2 font-semibold text-dark hover:bg-slate-100 sm:inline-block">
+                Login
+            </a>
+
+            <a href="register.html"
+               class="rounded-lg bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brandDark">
+                Register
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- BREADCRUMB -->
+<div class="mx-auto max-w-7xl px-5 pt-7 lg:px-8">
+
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+
+        <a href="index.html" class="hover:text-brand">
+            Home
+        </a>
+
+        <span>/</span>
+
+        <a href="jobs.html" class="hover:text-brand">
+            Find Jobs
+        </a>
+
+        <span>/</span>
+
+        <span class="font-semibold text-dark">
+            Job Details
+        </span>
+
+    </nav>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<main class="mx-auto max-w-7xl px-5 py-8 lg:px-8">
+
+    <div class="grid gap-8 lg:grid-cols-12">
+
+
+        <!-- LEFT COLUMN -->
+        <div class="space-y-6 lg:col-span-8">
+
+
+            <!-- JOB HEADER CARD -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <!-- Company information -->
+                <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+
+                    <div class="flex items-center gap-4">
+
+                        <!-- Company logo placeholder -->
+                        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-3xl font-extrabold text-brand">
+                            {{COMPANY_INITIAL}}
+                        </div>
+
+                        <div>
+                            <h2 class="text-lg font-bold text-dark">
+                                {{COMPANY_NAME}}
+                            </h2>
+
+                            <p class="mt-1 text-sm text-muted">
+                                {{DEPARTMENT}}
+                            </p>
+
+                            <p class="mt-2 inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700">
+                                <span class="h-2 w-2 rounded-full bg-green-500"></span>
+                                Hiring Now
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <span class="w-fit rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-brand">
+                        {{JOB_STATUS}}
+                    </span>
+
+                </div>
+
+
+                <!-- Job title -->
+                <h1 class="mt-7 text-3xl font-extrabold text-dark md:text-4xl">
+                    {{JOB_TITLE}}
+                </h1>
+
+
+                <!-- Job information -->
+                <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
+
+                    <span>📍 {{LOCATION}}</span>
+
+                    <span>💼 {{JOB_TYPE}}</span>
+
+                    <span>💰 {{SALARY}}</span>
+
+                    <span>🎓 {{EXPERIENCE}}</span>
+
+                    <span>🏢 {{WORKPLACE_TYPE}}</span>
+
+                </div>
+
+
+                <!-- Dynamic skill tags -->
+                <div class="mt-6 flex flex-wrap gap-2">
+                    {{SKILL_TAGS}}
+                </div>
+
+            </section>
+
+
+            <!-- JOB OVERVIEW -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="flex items-center gap-3 text-2xl font-bold text-dark">
+                    <span class="text-brand">▤</span>
+                    Job Overview
+                </h2>
+
+                <div class="mt-5 whitespace-pre-line leading-8 text-muted">
+                    {{JOB_OVERVIEW}}
+                </div>
+
+            </section>
+
+
+            <!-- RESPONSIBILITIES -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="flex items-center gap-3 text-2xl font-bold text-dark">
+                    <span class="text-brand">☷</span>
+                    Key Responsibilities
+                </h2>
+
+                <div class="mt-5 whitespace-pre-line leading-7 text-muted">
+                    {{RESPONSIBILITIES}}
+                </div>
+
+            </section>
+
+
+            <!-- REQUIRED SKILLS -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="flex items-center gap-3 text-2xl font-bold text-dark">
+                    <span class="text-brand">⚙</span>
+                    Required Skills
+                </h2>
+
+                <div class="mt-5 whitespace-pre-line leading-7 text-muted">
+                    {{REQUIREMENTS}}
+                </div>
+
+            </section>
+
+
+            <!-- PREFERRED QUALIFICATIONS -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="flex items-center gap-3 text-2xl font-bold text-dark">
+                    <span class="text-brand">✦</span>
+                    Preferred Qualifications
+                </h2>
+
+                <div class="mt-5 whitespace-pre-line leading-7 text-muted">
+                    {{PREFERRED_QUALIFICATIONS}}
+                </div>
+
+            </section>
+
+
+            <!-- EDUCATION -->
+            <section class="content-card rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="flex items-center gap-3 text-2xl font-bold text-dark">
+                    <span class="text-brand">🎓</span>
+                    Education
+                </h2>
+
+                <div class="mt-5 space-y-3 leading-7 text-muted">
+
+                    <p>
+                        <span class="font-semibold text-dark">Minimum Education:</span>
+                        {{MINIMUM_EDUCATION}}
+                    </p>
+
+                    <p>
+                        <span class="font-semibold text-dark">Preferred Degrees:</span>
+                        {{PREFERRED_DEGREES}}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIMILAR JOBS -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+
+                <h2 class="text-2xl font-bold text-dark">
+                    Similar Jobs
+                </h2>
+
+                <p class="mt-2 text-muted">
+                    You may also be interested in these opportunities.
+                </p>
+
+                <div class="mt-6">
+                    {{SIMILAR_JOBS}}
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="space-y-6 lg:col-span-4">
+
+
+            <!-- APPLY CARD -->
+            <section class="h-fit rounded-2xl border border-slate-200 bg-white p-6">
+
+                <form action="/candidate/apply" method="post" class="space-y-4">
+
+                    <input type="hidden" name="jobId" value="{{JOB_ID}}">
+
+                    <div>
+                        <label for="coverLetter"
+                               class="mb-2 block text-sm font-medium text-gray-700">
+                            Cover Letter (Optional)
+                        </label>
+
+                        <textarea
+                                id="coverLetter"
+                                name="coverLetter"
+                                rows="5"
+                                maxlength="5000"
+                                placeholder="Write a short cover letter..."
+                                class="w-full rounded-lg border border-gray-300 p-3
+                                   focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        ></textarea>
+                    </div>
+
+                    <button
+                            type="submit"
+                            class="w-full rounded-lg bg-brand px-6 py-3.5
+                               text-center font-bold text-white hover:bg-brandDark">
+                        Apply Now →
+                    </button>
+
+                </form>
+
+                {{SAVE_JOB_BUTTON}}
+
+                <p class="mt-4 text-center text-sm text-muted">
+                    Log in as a candidate to submit your application.
+                </p>
+
+            </section>
+
+
+            <!-- JOB SUMMARY -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6">
+
+                <h2 class="flex items-center gap-3 text-xl font-bold text-dark">
+                    <span class="text-brand">▤</span>
+                    Job Summary
+                </h2>
+
+                <dl class="mt-5 divide-y divide-slate-100">
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Job Title</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{JOB_TITLE}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Company</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{COMPANY_NAME}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Location</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{LOCATION}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Job Type</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{JOB_TYPE}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Work Mode</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{WORKPLACE_TYPE}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Experience</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{EXPERIENCE}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Vacancies</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{VACANCIES}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Salary</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{SALARY}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Posted On</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{POSTED_DATE}}
+                        </dd>
+                    </div>
+
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt class="text-sm text-muted">Application Deadline</dt>
+                        <dd class="text-right text-sm font-semibold text-dark">
+                            {{APPLICATION_DEADLINE}}
+                        </dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+
+            <!-- COMPANY INFORMATION -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6">
+
+                <h2 class="text-xl font-bold text-dark">
+                    About the Company
+                </h2>
+
+                <div class="mt-5 flex items-center gap-3">
+
+                    <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-xl font-extrabold text-brand">
+                        {{COMPANY_INITIAL}}
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-dark">
+                            {{COMPANY_NAME}}
+                        </h3>
+
+                        <p class="text-sm text-muted">
+                            {{DEPARTMENT}}
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="mt-4 leading-7 text-muted">
+                    {{COMPANY_DESCRIPTION}}
+                </p>
+
+                <p class="mt-4 text-sm text-muted">
+                    Contact:
+                    <span class="font-semibold text-dark">{{CONTACT_EMAIL}}</span>
+                </p>
+
+            </section>
+
+
+            <!-- SHARE JOB -->
+            <section class="rounded-2xl border border-slate-200 bg-white p-6">
+
+                <h2 class="text-xl font-bold text-dark">
+                    Share This Job
+                </h2>
+
+                <p class="mt-2 text-sm leading-6 text-muted">
+                    Share this opportunity with friends who may be interested.
+                </p>
+
+                <button
+                        type="button"
+                        onclick="navigator.clipboard.writeText(window.location.href).then(() => this.textContent = 'Link Copied!').catch(() => alert('Unable to copy the link. Please copy it from the address bar.'))"
+                        class="mt-5 w-full rounded-lg border border-slate-300 px-5 py-3 font-semibold text-dark hover:bg-slate-50">
+                    Copy Job Link
+                </button>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-slate-300">
+
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+
+        <!-- Brand information -->
+        <div>
+            <a href="index.html" class="text-2xl font-extrabold text-white">
+                Career<span class="text-blue-400">Connect</span>
+            </a>
+
+            <p class="mt-4 max-w-xs leading-7 text-slate-400">
+                Connecting talented candidates with opportunities to build
+                meaningful careers.
+            </p>
+        </div>
+
+
+        <!-- Candidate links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">For Candidates</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="jobs.html" class="hover:text-white">Browse Jobs</a>
+                </li>
+
+                <li>
+                    <a href="register.html" class="hover:text-white">Create Account</a>
+                </li>
+
+                <li>
+                    <a href="login.html" class="hover:text-white">Candidate Login</a>
+                </li>
+
+                <li>
+                    <a href="candidate/applications.html" class="hover:text-white">
+                        My Applications
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Recruiter links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">For Recruiters</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="login.html" class="hover:text-white">Recruiter Login</a>
+                </li>
+
+                <li>
+                    <a href="recruiter/dashboard.html" class="hover:text-white">
+                        Recruiter Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="recruiter/post-job.html" class="hover:text-white">
+                        Post a Job
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Quick links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">Quick Links</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="index.html" class="hover:text-white">Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about" class="hover:text-white">About Us</a>
+                </li>
+
+                <li>
+                    <a href="index.html#contact" class="hover:text-white">Contact</a>
+                </li>
+
+                <li>
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <!-- Copyright -->
+    <div class="border-t border-slate-700 px-5 py-5 text-center text-sm text-slate-400">
+        © 2026 CareerConnect. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

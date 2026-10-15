@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Dashboard | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Minimal custom CSS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .sidebar-link {
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-dark">
+
+<!-- ===================================================== -->
+<!-- TOP NAVBAR -->
+<!-- ===================================================== -->
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
+
+    <nav class="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-4">
+
+        <!-- Logo: return to candidate dashboard -->
+        <a href="/candidate/dashboard.html" class="flex items-center gap-2">
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-xl font-bold text-white">
+                C
+            </div>
+
+            <span class="text-2xl font-extrabold tracking-tight text-dark">
+                Career<span class="text-brand">Connect</span>
+            </span>
+
+        </a>
+
+        <!-- Search -->
+        <form action="/jobs.html" method="get" class="hidden w-full max-w-md md:block">
+
+            <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 px-4">
+
+                <span class="text-slate-400">⌕</span>
+
+                <input
+                        type="search"
+                        name="keyword"
+                        placeholder="Search jobs..."
+                        class="w-full bg-transparent px-3 py-3 text-sm outline-none">
+
+            </div>
+
+        </form>
+
+        <!-- User menu -->
+        <div class="flex items-center gap-4">
+
+            <!-- Browse Jobs: public jobs page -->
+            <a href="/jobs.html"
+               class="hidden font-medium text-slate-600 hover:text-brand sm:inline-block">
+                Browse Jobs
+            </a>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-brand">
+                AJ
+            </div>
+
+            <div class="hidden sm:block">
+                <p class="text-sm font-bold text-dark">Candidate</p>
+                <p class="text-xs text-muted">Job Seeker</p>
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ===================================================== -->
+<!-- PAGE LAYOUT -->
+<!-- ===================================================== -->
+
+<div class="mx-auto flex max-w-[1600px]">
+
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <aside class="hidden min-h-screen w-64 shrink-0 border-r border-slate-200 bg-white p-5 md:block">
+
+        <p class="mb-4 px-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+            Candidate Menu
+        </p>
+
+        <nav class="space-y-2">
+
+            <!-- Dashboard -->
+            <a href="/candidate/dashboard.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-brand">
+
+                <span>▦</span>
+                Dashboard
+
+            </a>
+
+            <!-- Browse Jobs -->
+            <a href="/jobs.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">
+
+                <span>⌕</span>
+                Browse Jobs
+
+            </a>
+
+            <!-- Applications -->
+            <a href="/candidate/applications.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">
+
+                <span>▤</span>
+                My Applications
+
+            </a>
+
+            <!-- Saved Jobs -->
+            <a href="/candidate/saved-jobs.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">
+
+                <span>♡</span>
+                Saved Jobs
+
+            </a>
+
+            <!-- Profile -->
+            <a href="/candidate/profile.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">
+
+                <span>♙</span>
+                My Profile
+
+            </a>
+
+        </nav>
+
+
+        <!-- Account section -->
+        <div class="mb-4 mt-10 px-4">
+
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Account
+            </p>
+
+        </div>
+
+        <nav class="space-y-2">
+
+            <!-- Settings -->
+            <a href="/candidate/settings.html"
+               class="sidebar-link flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-600 hover:bg-slate-100 hover:text-brand">
+
+                <span>⚙</span>
+                Settings
+
+            </a>
+
+            <!-- Logout -->
+            <form action="/logout" method="POST">
+
+                <button
+                        type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                    Logout
+                </button>
+
+            </form>
+
+        </nav>
+
+
+        <!-- Sidebar help card -->
+        <div class="mt-12 rounded-2xl bg-blue-50 p-5">
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-xl text-brand">
+                ?
+            </div>
+
+            <h3 class="mt-4 font-bold text-dark">
+                Need help?
+            </h3>
+
+            <p class="mt-2 text-sm leading-6 text-muted">
+                Have questions about using CareerConnect? Contact our support team.
+            </p>
+
+            <a href="/index.html#contact"
+               class="mt-4 inline-block text-sm font-bold text-brand hover:underline">
+                Contact Support →
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN DASHBOARD CONTENT -->
+    <!-- ===================================================== -->
+
+    <main class="min-w-0 flex-1 p-5 sm:p-8">
+
+
+        <!-- ===================================================== -->
+        <!-- WELCOME SECTION -->
+        <!-- ===================================================== -->
+
+        <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+            <div>
+
+                <p class="font-semibold text-brand">
+                    Candidate Dashboard
+                </p>
+
+                <h1 class="mt-2 text-3xl font-extrabold text-dark sm:text-4xl">
+                    Welcome back, Candidate!
+                </h1>
+
+                <p class="mt-3 text-muted">
+                    Here’s an overview of your job search activity.
+                </p>
+
+            </div>
+
+            <!-- Find New Jobs -->
+            <a href="/jobs.html"
+               class="inline-flex w-fit items-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-md shadow-brand/20 hover:bg-brandDark">
+
+                <span>＋</span>
+                Find New Jobs
+
+            </a>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- PROFILE COMPLETION BANNER -->
+        <!-- ===================================================== -->
+
+        <section class="mt-8 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
+                <div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl text-brand">
+                            ♙
+                        </div>
+
+                        <div>
+                            <h2 class="text-lg font-bold text-dark">
+                                Complete Your Profile
+                            </h2>
+
+                            <p class="mt-1 text-sm text-muted">
+                                Keep your profile updated so recruiters can learn more about you.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="/candidate/profile.html"
+                   class="w-fit rounded-lg border border-brand px-5 py-2.5 font-semibold text-brand hover:bg-blue-50">
+                    Update Profile →
+                </a>
+
+            </div>
+
+
+            <!-- Progress bar: sample value -->
+            <div class="mt-5">
+
+                <div class="mb-2 flex justify-between text-sm">
+
+                    <span class="font-medium text-slate-600">
+                        Profile completion
+                    </span>
+
+                    <span class="font-bold text-brand">
+                        70%
+                    </span>
+
+                </div>
+
+                <div class="h-2.5 overflow-hidden rounded-full bg-slate-100">
+
+                    <div class="h-full w-[70%] rounded-full bg-brand"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- STATISTICS CARDS -->
+        <!-- ===================================================== -->
+
+        <section class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+
+            <!-- Total applications -->
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl text-brand">
+                        ▤
+                    </div>
+
+                    <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand">
+                        All time
+                    </span>
+
+                </div>
+
+                <p class="mt-5 text-sm font-medium text-muted">
+                    Total Applications
+                </p>
+
+                <h2 class="mt-2 text-3xl font-extrabold text-dark">
+                    12
+                </h2>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    Sample dashboard statistic
+                </p>
+
+            </article>
+
+
+            <!-- Shortlisted -->
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-2xl text-green-600">
+                        ✓
+                    </div>
+
+                    <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                        Shortlisted
+                    </span>
+
+                </div>
+
+                <p class="mt-5 text-sm font-medium text-muted">
+                    Shortlisted Applications
+                </p>
+
+                <h2 class="mt-2 text-3xl font-extrabold text-dark">
+                    3
+                </h2>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    Sample dashboard statistic
+                </p>
+
+            </article>
+
+
+            <!-- Pending -->
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-2xl text-amber-600">
+                        ◷
+                    </div>
+
+                    <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                        In progress
+                    </span>
+
+                </div>
+
+                <p class="mt-5 text-sm font-medium text-muted">
+                    Pending Applications
+                </p>
+
+                <h2 class="mt-2 text-3xl font-extrabold text-dark">
+                    6
+                </h2>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    Sample dashboard statistic
+                </p>
+
+            </article>
+
+
+            <!-- Rejected -->
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-2xl text-red-600">
+                        ×
+                    </div>
+
+                    <span class="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+                        Closed
+                    </span>
+
+                </div>
+
+                <p class="mt-5 text-sm font-medium text-muted">
+                    Rejected Applications
+                </p>
+
+                <h2 class="mt-2 text-3xl font-extrabold text-dark">
+                    3
+                </h2>
+
+                <p class="mt-2 text-xs text-slate-400">
+                    Sample dashboard statistic
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- RECENT APPLICATIONS -->
+        <!-- ===================================================== -->
+
+        <section class="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+
+            <!-- Section header -->
+            <div class="flex flex-col justify-between gap-4 border-b border-slate-200 p-6 sm:flex-row sm:items-center">
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-dark">
+                        Recent Applications
+                    </h2>
+
+                    <p class="mt-1 text-sm text-muted">
+                        Track the status of your latest job applications.
+                    </p>
+
+                </div>
+
+                <a href="/candidate/applications.html"
+                   class="w-fit text-sm font-bold text-brand hover:underline">
+                    View All Applications →
+                </a>
+
+            </div>
+
+
+            <!-- Table wrapper -->
+            <div class="overflow-x-auto">
+
+                <table class="w-full min-w-[700px] text-left">
+
+                    <thead class="bg-slate-50">
+
+                    <tr class="text-xs uppercase tracking-wider text-slate-500">
+
+                        <th class="px-6 py-4 font-semibold">Job Title</th>
+                        <th class="px-6 py-4 font-semibold">Company</th>
+                        <th class="px-6 py-4 font-semibold">Applied Date</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Action</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody class="divide-y divide-slate-100 text-sm">
+
+
+                    <!-- Application 1 -->
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-5">
+
+                            <p class="font-bold text-dark">
+                                Java Developer
+                            </p>
+
+                            <p class="mt-1 text-xs text-muted">
+                                Full-time · Pune
+                            </p>
+
+                        </td>
+
+                        <td class="px-6 py-5 font-medium text-slate-600">
+                            TechNova Solutions
+                        </td>
+
+                        <td class="px-6 py-5 text-slate-600">
+                            18 Sep 2026
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <span class="rounded-full bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
+                                Shortlisted
+                            </span>
+
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <a href="/job-details.html"
+                               class="font-semibold text-brand hover:underline">
+                                View Job
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Application 2 -->
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-5">
+
+                            <p class="font-bold text-dark">
+                                Frontend Developer
+                            </p>
+
+                            <p class="mt-1 text-xs text-muted">
+                                Full-time · Mumbai
+                            </p>
+
+                        </td>
+
+                        <td class="px-6 py-5 font-medium text-slate-600">
+                            DigitalCraft Technologies
+                        </td>
+
+                        <td class="px-6 py-5 text-slate-600">
+                            16 Sep 2026
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <span class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+                                Under Review
+                            </span>
+
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <a href="/job-details.html"
+                               class="font-semibold text-brand hover:underline">
+                                View Job
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Application 3 -->
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-5">
+
+                            <p class="font-bold text-dark">
+                                Software Engineer
+                            </p>
+
+                            <p class="mt-1 text-xs text-muted">
+                                Full-time · Bengaluru
+                            </p>
+
+                        </td>
+
+                        <td class="px-6 py-5 font-medium text-slate-600">
+                            AlphaByte Systems
+                        </td>
+
+                        <td class="px-6 py-5 text-slate-600">
+                            12 Sep 2026
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <span class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                                Application Submitted
+                            </span>
+
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <a href="/job-details.html"
+                               class="font-semibold text-brand hover:underline">
+                                View Job
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Application 4 -->
+                    <tr class="hover:bg-slate-50">
+
+                        <td class="px-6 py-5">
+
+                            <p class="font-bold text-dark">
+                                Web Developer Intern
+                            </p>
+
+                            <p class="mt-1 text-xs text-muted">
+                                Internship · Pune
+                            </p>
+
+                        </td>
+
+                        <td class="px-6 py-5 font-medium text-slate-600">
+                            NextGen Innovations
+                        </td>
+
+                        <td class="px-6 py-5 text-slate-600">
+                            10 Sep 2026
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <span class="rounded-full bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700">
+                                Rejected
+                            </span>
+
+                        </td>
+
+                        <td class="px-6 py-5">
+
+                            <a href="/job-details.html"
+                               class="font-semibold text-brand hover:underline">
+                                View Job
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- RECOMMENDED JOBS -->
+        <!-- ===================================================== -->
+
+        <section class="mt-10">
+
+
+            <!-- Heading -->
+            <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+
+                <div>
+
+                    <h2 class="text-2xl font-extrabold text-dark">
+                        Recommended Jobs
+                    </h2>
+
+                    <p class="mt-2 text-muted">
+                        Explore more opportunities you may be interested in.
+                    </p>
+
+                </div>
+
+                <a href="/jobs.html"
+                   class="w-fit text-sm font-bold text-brand hover:underline">
+                    Browse All Jobs →
+                </a>
+
+            </div>
+
+
+            <!-- Job cards -->
+            <div class="grid gap-5 xl:grid-cols-3">
+
+
+                <!-- Recommended job 1 -->
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                    <div class="flex items-start justify-between">
+
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl font-extrabold text-blue-700">
+                            T
+                        </div>
+
+                        <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                            Fresher
+                        </span>
+
+                    </div>
+
+                    <h3 class="mt-5 text-lg font-bold text-dark">
+                        Java Developer
+                    </h3>
+
+                    <p class="mt-1 text-sm font-medium text-slate-600">
+                        TechNova Solutions
+                    </p>
+
+                    <p class="mt-3 text-sm text-muted">
+                        📍 Pune · Full-time
+                    </p>
+
+                    <p class="mt-3 font-bold text-dark">
+                        ₹4–6 LPA
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap gap-2">
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            Java
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            SQL
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            OOP
+                        </span>
+
+                    </div>
+
+                    <a href="/job-details.html"
+                       class="mt-6 block rounded-lg bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brandDark">
+                        View Details
+                    </a>
+
+                </article>
+
+
+                <!-- Recommended job 2 -->
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                    <div class="flex items-start justify-between">
+
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-xl font-extrabold text-purple-700">
+                            D
+                        </div>
+
+                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            Entry Level
+                        </span>
+
+                    </div>
+
+                    <h3 class="mt-5 text-lg font-bold text-dark">
+                        Frontend Developer
+                    </h3>
+
+                    <p class="mt-1 text-sm font-medium text-slate-600">
+                        DigitalCraft Technologies
+                    </p>
+
+                    <p class="mt-3 text-sm text-muted">
+                        📍 Mumbai · Full-time
+                    </p>
+
+                    <p class="mt-3 font-bold text-dark">
+                        ₹3–5 LPA
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap gap-2">
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            HTML
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            CSS
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            Tailwind
+                        </span>
+
+                    </div>
+
+                    <a href="/job-details.html"
+                       class="mt-6 block rounded-lg bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brandDark">
+                        View Details
+                    </a>
+
+                </article>
+
+
+                <!-- Recommended job 3 -->
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                    <div class="flex items-start justify-between">
+
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-xl font-extrabold text-orange-700">
+                            N
+                        </div>
+
+                        <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                            Internship
+                        </span>
+
+                    </div>
+
+                    <h3 class="mt-5 text-lg font-bold text-dark">
+                        Web Developer Intern
+                    </h3>
+
+                    <p class="mt-1 text-sm font-medium text-slate-600">
+                        NextGen Innovations
+                    </p>
+
+                    <p class="mt-3 text-sm text-muted">
+                        📍 Pune · Internship
+                    </p>
+
+                    <p class="mt-3 font-bold text-dark">
+                        ₹10K–15K / month
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap gap-2">
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            HTML
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            CSS
+                        </span>
+
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            Web
+                        </span>
+
+                    </div>
+
+                    <a href="/job-details.html"
+                       class="mt-6 block rounded-lg bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brandDark">
+                        View Details
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- FOOTER -->
+        <!-- ===================================================== -->
+
+        <footer class="mt-12 border-t border-slate-200 pt-6">
+
+            <div class="flex flex-col justify-between gap-3 text-sm text-slate-500 sm:flex-row">
+
+                <p>
+                    © 2026 CareerConnect. All rights reserved.
+                </p>
+
+                <div class="flex gap-5">
+
+                    <!-- Home returns to candidate dashboard -->
+                    <a href="/candidate/dashboard.html" class="hover:text-brand">
+                        Home
+                    </a>
+
+                    <!-- Find Jobs opens public job listings -->
+                    <a href="/jobs.html" class="hover:text-brand">
+                        Find Jobs
+                    </a>
+
+                    <!-- Contact section on public homepage -->
+                    <a href="/index.html#contact" class="hover:text-brand">
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

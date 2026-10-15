@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <a href="../index.html"
+               class="text-2xl font-bold text-blue-600">
+                CareerConnect
+            </a>
+
+            <!-- Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+
+                <a href="../index.html"
+                   class="text-gray-600 hover:text-blue-600">
+                    Home
+                </a>
+
+                <a href="../jobs.html"
+                   class="text-gray-600 hover:text-blue-600">
+                    Browse Jobs
+                </a>
+
+                <a href="dashboard.html"
+                   class="text-gray-600 hover:text-blue-600">
+                    Dashboard
+                </a>
+
+                <a href="applications.html"
+                   class="text-blue-600 font-semibold">
+                    My Applications
+                </a>
+
+            </div>
+
+            <!-- Candidate Profile -->
+            <div class="flex items-center space-x-3">
+
+                <div class="w-10 h-10 rounded-full bg-blue-100
+                            text-blue-700 flex items-center
+                            justify-center font-semibold">
+                    {{CANDIDATE_INITIALS}}
+                </div>
+
+                <span class="hidden sm:block font-medium text-gray-700">
+                    {{CANDIDATE_NAME}}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="lg:col-span-1">
+
+            <!-- Candidate Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+
+                <div class="flex items-center space-x-3 mb-6">
+
+                    <div class="w-14 h-14 rounded-full bg-blue-100
+                                text-blue-700 flex items-center
+                                justify-center text-lg font-bold">
+                        {{CANDIDATE_INITIALS}}
+                    </div>
+
+                    <div>
+                        <h2 class="font-semibold text-gray-900">
+                            {{CANDIDATE_NAME}}
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Candidate
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Sidebar Navigation -->
+                <nav class="space-y-2">
+
+                    <a href="dashboard.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              text-gray-600 hover:bg-gray-100">
+                        Dashboard
+                    </a>
+
+                    <a href="../jobs.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              text-gray-600 hover:bg-gray-100">
+                        Browse Jobs
+                    </a>
+
+                    <a href="applications.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              bg-blue-50 text-blue-700 font-semibold">
+                        My Applications
+                    </a>
+
+                    <a href="saved-jobs.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              text-gray-600 hover:bg-gray-100">
+                        Saved Jobs
+                    </a>
+
+                    <a href="profile.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              text-gray-600 hover:bg-gray-100">
+                        My Profile
+                    </a>
+
+                    <a href="settings.html"
+                       class="flex items-center px-4 py-3 rounded-lg
+                              text-gray-600 hover:bg-gray-100">
+                        Settings
+                    </a>
+
+                    <!-- Logout -->
+                    <form action="/logout" method="post">
+                        <button type="submit"
+                                class="w-full text-left flex items-center
+                                       px-4 py-3 rounded-lg text-red-600
+                                       hover:bg-red-50">
+                            Logout
+                        </button>
+                    </form>
+
+                </nav>
+
+            </div>
+
+
+            <!-- Help Card -->
+            <div class="bg-blue-50 border border-blue-100
+                        rounded-xl p-5 mt-6">
+
+                <h3 class="font-semibold text-blue-900 mb-2">
+                    Need Help?
+                </h3>
+
+                <p class="text-sm text-blue-800 mb-4">
+                    Have questions about your applications?
+                    Keep track of your application status here.
+                </p>
+
+                <a href="../index.html"
+                   class="text-sm font-semibold text-blue-700
+                          hover:underline">
+                    Back to Home →
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="lg:col-span-3">
+
+
+            <!-- Page Heading -->
+            <div class="flex flex-col sm:flex-row sm:items-center
+                        sm:justify-between gap-4 mb-8">
+
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">
+                        My Applications
+                    </h1>
+
+                    <p class="text-gray-500 mt-2">
+                        Track and manage your submitted job applications.
+                    </p>
+                </div>
+
+                <a href="../jobs.html"
+                   class="inline-flex items-center justify-center
+                          bg-blue-600 text-white px-5 py-3 rounded-lg
+                          font-medium hover:bg-blue-700">
+                    Find More Jobs
+                </a>
+
+            </div>
+
+
+
+            <!-- ================= SUMMARY CARDS ================= -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4
+                        gap-4 mb-8">
+
+
+                <!-- Total Applications -->
+                <div class="bg-white rounded-xl shadow-sm
+                            border border-gray-200 p-5">
+
+                    <p class="text-sm text-gray-500">
+                        Total Applications
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2">
+                        {{TOTAL_APPLICATIONS}}
+                    </h2>
+
+                </div>
+
+
+                <!-- Under Review -->
+                <div class="bg-white rounded-xl shadow-sm
+                            border border-gray-200 p-5">
+
+                    <p class="text-sm text-gray-500">
+                        Under Review
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-yellow-600 mt-2">
+                        {{UNDER_REVIEW_COUNT}}
+                    </h2>
+
+                </div>
+
+
+                <!-- Shortlisted -->
+                <div class="bg-white rounded-xl shadow-sm
+                            border border-gray-200 p-5">
+
+                    <p class="text-sm text-gray-500">
+                        Shortlisted
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-green-600 mt-2">
+                        {{SHORTLISTED_COUNT}}
+                    </h2>
+
+                </div>
+
+
+                <!-- Rejected -->
+                <div class="bg-white rounded-xl shadow-sm
+                            border border-gray-200 p-5">
+
+                    <p class="text-sm text-gray-500">
+                        Rejected
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-red-600 mt-2">
+                        {{REJECTED_COUNT}}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= APPLICATION HISTORY ================= -->
+            <div class="bg-white rounded-xl shadow-sm
+                        border border-gray-200">
+
+
+                <!-- Section Heading -->
+                <div class="p-6 border-b border-gray-200">
+
+                    <h2 class="text-xl font-bold text-gray-900">
+                        Application History
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        View your applications and check their current status.
+                    </p>
+
+                </div>
+
+
+
+                <!-- ================= SEARCH AND FILTERS ================= -->
+                <div class="p-6 border-b border-gray-200">
+
+                    <form action="/candidate/applications.html"
+                          method="get"
+                          class="space-y-5">
+
+
+                        <!-- Search -->
+                        <div>
+
+                            <label for="search"
+                                   class="block text-sm font-medium
+                                          text-gray-700 mb-2">
+                                Search Applications
+                            </label>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+
+                                <input
+                                        type="text"
+                                        id="search"
+                                        name="search"
+                                        value="{{SEARCH_VALUE}}"
+                                        placeholder="Search by job title or company..."
+                                        class="flex-1 border border-gray-300
+                                           rounded-lg px-4 py-3
+                                           focus:outline-none
+                                           focus:ring-2 focus:ring-blue-500">
+
+                                <button
+                                        type="submit"
+                                        class="bg-blue-600 text-white px-6 py-3
+                                           rounded-lg font-medium
+                                           hover:bg-blue-700">
+                                    Search
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Filters -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+
+                            <!-- Status Filter -->
+                            <div>
+
+                                <label for="status"
+                                       class="block text-sm font-medium
+                                              text-gray-700 mb-2">
+                                    Application Status
+                                </label>
+
+                                <select
+                                        id="status"
+                                        name="status"
+                                        class="w-full border border-gray-300
+                                           rounded-lg px-3 py-3
+                                           bg-white focus:outline-none
+                                           focus:ring-2 focus:ring-blue-500">
+
+                                    <option value=""
+                                            {{STATUS_ALL_SELECTED}}>
+                                        All Statuses
+                                    </option>
+
+                                    <option value="APPLIED"
+                                            {{STATUS_APPLIED_SELECTED}}>
+                                        Applied
+                                    </option>
+
+                                    <option value="UNDER_REVIEW"
+                                            {{STATUS_REVIEW_SELECTED}}>
+                                        Under Review
+                                    </option>
+
+                                    <option value="SHORTLISTED"
+                                            {{STATUS_SHORTLISTED_SELECTED}}>
+                                        Shortlisted
+                                    </option>
+
+                                    <option value="REJECTED"
+                                            {{STATUS_REJECTED_SELECTED}}>
+                                        Rejected
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <!-- Job Type Filter -->
+                            <div>
+
+                                <label for="jobType"
+                                       class="block text-sm font-medium
+                                              text-gray-700 mb-2">
+                                    Job Type
+                                </label>
+
+                                <select
+                                        id="jobType"
+                                        name="jobType"
+                                        class="w-full border border-gray-300
+                                           rounded-lg px-3 py-3
+                                           bg-white focus:outline-none
+                                           focus:ring-2 focus:ring-blue-500">
+
+                                    <option value=""
+                                            {{TYPE_ALL_SELECTED}}>
+                                        All Job Types
+                                    </option>
+
+                                    <option value="FULL_TIME"
+                                            {{TYPE_FULL_TIME_SELECTED}}>
+                                        Full-time
+                                    </option>
+
+                                    <option value="PART_TIME"
+                                            {{TYPE_PART_TIME_SELECTED}}>
+                                        Part-time
+                                    </option>
+
+                                    <option value="INTERNSHIP"
+                                            {{TYPE_INTERNSHIP_SELECTED}}>
+                                        Internship
+                                    </option>
+
+                                    <option value="CONTRACT"
+                                            {{TYPE_CONTRACT_SELECTED}}>
+                                        Contract
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <!-- Sort Filter -->
+                            <div>
+
+                                <label for="sort"
+                                       class="block text-sm font-medium
+                                              text-gray-700 mb-2">
+                                    Sort By
+                                </label>
+
+                                <select
+                                        id="sort"
+                                        name="sort"
+                                        class="w-full border border-gray-300
+                                           rounded-lg px-3 py-3
+                                           bg-white focus:outline-none
+                                           focus:ring-2 focus:ring-blue-500">
+
+                                    <option value="newest"
+                                            {{SORT_NEWEST_SELECTED}}>
+                                        Newest First
+                                    </option>
+
+                                    <option value="oldest"
+                                            {{SORT_OLDEST_SELECTED}}>
+                                        Oldest First
+                                    </option>
+
+                                    <option value="company"
+                                            {{SORT_COMPANY_SELECTED}}>
+                                        Company Name
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Filter Buttons -->
+                        <div class="flex flex-wrap gap-3">
+
+                            <button
+                                    type="submit"
+                                    class="bg-gray-900 text-white px-5 py-2.5
+                                       rounded-lg font-medium
+                                       hover:bg-gray-800">
+                                Apply Filters
+                            </button>
+
+                            <a href="/candidate/applications.html"
+                               class="border border-gray-300 text-gray-700
+                                      px-5 py-2.5 rounded-lg font-medium
+                                      hover:bg-gray-50">
+                                Clear Filters
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- ================= APPLICATION TABLE ================= -->
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full divide-y divide-gray-200">
+
+                        <thead class="bg-gray-50">
+
+                        <tr>
+
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs
+                                           font-semibold text-gray-500
+                                           uppercase tracking-wider">
+                                Job Details
+                            </th>
+
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs
+                                           font-semibold text-gray-500
+                                           uppercase tracking-wider">
+                                Applied Date
+                            </th>
+
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs
+                                           font-semibold text-gray-500
+                                           uppercase tracking-wider">
+                                Status
+                            </th>
+
+                            <th scope="col"
+                                class="px-6 py-4 text-left text-xs
+                                           font-semibold text-gray-500
+                                           uppercase tracking-wider">
+                                Action
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody class="bg-white divide-y divide-gray-200">
+
+                        <!-- Java backend will insert application rows here -->
+                        {{APPLICATION_ROWS}}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- ================= PAGINATION ================= -->
+                <div class="px-6 py-4 border-t border-gray-200
+                            flex flex-col sm:flex-row
+                            justify-between items-center gap-4">
+
+                    <p class="text-sm text-gray-500">
+                        Showing {{APPLICATION_RANGE}}
+                        of {{APPLICATION_TOTAL}} applications
+                    </p>
+
+                    <div class="flex items-center gap-2">
+
+                        {{PAGINATION}}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= FOOTER NOTE ================= -->
+            <div class="mt-6 text-sm text-gray-500">
+
+                <p>
+                    Application statuses are updated by recruiters.
+                    Check this page regularly for updates.
+                </p>
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-gray-200 bg-white mt-12">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <div class="flex flex-col sm:flex-row
+                    justify-between items-center gap-4">
+
+            <p class="text-sm text-gray-500">
+                © 2026 CareerConnect. All rights reserved.
+            </p>
+
+            <div class="flex items-center space-x-5 text-sm">
+
+                <a href="../index.html"
+                   class="text-gray-500 hover:text-blue-600">
+                    Home
+                </a>
+
+                <a href="../jobs.html"
+                   class="text-gray-500 hover:text-blue-600">
+                    Browse Jobs
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Job Postings | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-dark">
+
+<div class="min-h-screen flex">
+
+    <!-- ================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ================================================== -->
+
+    <aside class="w-64 bg-white border-r border-gray-200 hidden lg:flex flex-col">
+
+        <!-- Logo -->
+        <div class="h-20 flex items-center px-6 border-b border-gray-100">
+            <a href="../index.html" class="text-2xl font-bold text-brand">
+                CareerConnect
+            </a>
+        </div>
+
+        <!-- Company Information -->
+        <div class="p-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-brand
+                            flex items-center justify-center font-bold text-lg">
+                    TN
+                </div>
+
+                <div>
+                    <h2 class="font-semibold text-gray-800">
+                        TechNova Solutions
+                    </h2>
+
+                    <p class="text-xs text-muted">
+                        Recruiter Account
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 p-4 space-y-2">
+
+            <p class="px-3 pt-2 pb-3 text-xs font-semibold uppercase
+                      tracking-wider text-gray-400">
+                Main Menu
+            </p>
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      bg-blue-50 text-brand font-semibold">
+                <span>▤</span>
+                <span>My Job Postings</span>
+            </a>
+
+            <a href="post-job.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>＋</span>
+                <span>Post a Job</span>
+            </a>
+
+            <a href="applicants.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>♙</span>
+                <span>Applicants</span>
+            </a>
+
+            <a href="company-profile.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>▣</span>
+                <span>Company Profile</span>
+            </a>
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-50 hover:text-brand">
+                <span>⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-gray-100">
+
+            <form action="/logout" method="post">
+
+                <button type="submit"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl
+                               text-gray-600 hover:bg-red-50 hover:text-red-600">
+
+                    <span>⇦</span>
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================== -->
+
+    <div class="flex-1 min-w-0">
+
+        <!-- Top Navbar -->
+        <header class="h-20 bg-white border-b border-gray-200
+                       flex items-center justify-between px-5 md:px-8">
+
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-dark">
+                    My Job Postings
+                </h1>
+
+                <p class="text-sm text-muted mt-1 hidden sm:block">
+                    Create and manage your company's job listings.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <!-- Notifications -->
+                <button
+                        type="button"
+                        class="relative w-10 h-10 rounded-full bg-gray-50
+                               hover:bg-gray-100 flex items-center
+                               justify-center text-xl text-gray-600">
+
+                    ♧
+
+                    <span class="absolute top-2 right-2 w-2 h-2
+                                 bg-red-500 rounded-full"></span>
+
+                </button>
+
+                <!-- Recruiter Profile -->
+                <div class="flex items-center gap-3">
+
+                    <div class="hidden sm:block text-right">
+
+                        <p class="text-sm font-semibold text-gray-800">
+                            Rahul Sharma
+                        </p>
+
+                        <p class="text-xs text-muted">
+                            Recruiter
+                        </p>
+
+                    </div>
+
+                    <div class="w-10 h-10 rounded-full bg-brand text-white
+                                flex items-center justify-center font-semibold">
+                        RS
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ================================================== -->
+
+        <main class="p-5 md:p-8">
+
+            <!-- Page Heading and Button -->
+            <section class="mb-8 flex flex-col md:flex-row
+                            md:items-center md:justify-between gap-5">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold text-dark">
+                        Manage Job Listings
+                    </h2>
+
+                    <p class="text-muted mt-2">
+                        Keep track of your vacancies and recruitment activity.
+                    </p>
+
+                </div>
+
+                <a href="post-job.html"
+                   class="inline-flex items-center justify-center gap-2
+                          bg-brand hover:bg-brandDark text-white
+                          font-semibold px-6 py-3 rounded-xl
+                          shadow-sm transition">
+
+                    <span class="text-xl">＋</span>
+                    Post a New Job
+
+                </a>
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- SUMMARY CARDS -->
+            <!-- ================================================== -->
+
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4
+                            gap-5 mb-8">
+
+                <!-- Total Jobs -->
+                <div class="bg-white rounded-2xl border border-gray-100
+                            p-6 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-muted">
+                                Total Jobs
+                            </p>
+
+                            <h3 class="text-3xl font-bold mt-3">
+                                {{TOTAL_JOBS}}
+                            </h3>
+
+                        </div>
+
+                        <div class="w-12 h-12 rounded-xl bg-blue-50
+                                    text-brand flex items-center
+                                    justify-center text-2xl">
+                            ▤
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        All job postings
+                    </p>
+
+                </div>
+
+
+                <!-- Active Jobs -->
+                <div class="bg-white rounded-2xl border border-gray-100
+                            p-6 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-muted">
+                                Active Jobs
+                            </p>
+
+                            <h3 class="text-3xl font-bold mt-3">
+                                {{ACTIVE_JOBS}}
+                            </h3>
+
+                        </div>
+
+                        <div class="w-12 h-12 rounded-xl bg-green-50
+                                    text-green-600 flex items-center
+                                    justify-center text-2xl">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-green-600 mt-4">
+                        Accepting applications
+                    </p>
+
+                </div>
+
+
+                <!-- Closed Jobs -->
+                <div class="bg-white rounded-2xl border border-gray-100
+                            p-6 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-muted">
+                                Closed Jobs
+                            </p>
+
+                            <h3 class="text-3xl font-bold mt-3">
+                                {{CLOSED_JOBS}}
+                            </h3>
+
+                        </div>
+
+                        <div class="w-12 h-12 rounded-xl bg-gray-100
+                                    text-gray-600 flex items-center
+                                    justify-center text-2xl">
+                            ■
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        No longer accepting applications
+                    </p>
+
+                </div>
+
+
+                <!-- Total Applicants -->
+                <div class="bg-white rounded-2xl border border-gray-100
+                            p-6 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-muted">
+                                Total Applicants
+                            </p>
+
+                            <h3 class="text-3xl font-bold mt-3">
+                                {{TOTAL_APPLICANTS}}
+                            </h3>
+
+                        </div>
+
+                        <div class="w-12 h-12 rounded-xl bg-purple-50
+                                    text-purple-600 flex items-center
+                                    justify-center text-2xl">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-muted mt-4">
+                        Applications received
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- SEARCH AND FILTERS -->
+            <!-- ================================================== -->
+
+            <section class="bg-white rounded-2xl border border-gray-100
+                            shadow-sm p-5 md:p-6 mb-6">
+
+                <form action="/recruiter/jobs.html" method="get"
+                      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4
+                             gap-4">
+
+                    <!-- Search -->
+                    <div class="xl:col-span-2">
+
+                        <label for="search"
+                               class="block text-sm font-medium
+                                      text-gray-700 mb-2">
+                            Search Jobs
+                        </label>
+
+                        <input
+                                type="text"
+                                id="search"
+                                name="search"
+                                value="{{SEARCH_VALUE}}"
+                                placeholder="Search by job title or keyword"
+                                class="w-full border border-gray-200 rounded-xl
+                                       px-4 py-3 outline-none
+                                       focus:ring-2 focus:ring-blue-100
+                                       focus:border-brand">
+
+                    </div>
+
+
+                    <!-- Status Filter -->
+                    <div>
+
+                        <label for="status"
+                               class="block text-sm font-medium
+                                      text-gray-700 mb-2">
+                            Job Status
+                        </label>
+
+                        <select
+                                id="status"
+                                name="status"
+                                class="w-full border border-gray-200 rounded-xl
+                                       px-4 py-3 bg-white outline-none
+                                       focus:ring-2 focus:ring-blue-100
+                                       focus:border-brand">
+
+                            <option value="" {{STATUS_ALL_SELECTED}}>
+                                All Statuses
+                            </option>
+
+                            <option value="active" {{STATUS_ACTIVE_SELECTED}}>
+                                Active
+                            </option>
+
+                            <option value="closed" {{STATUS_CLOSED_SELECTED}}>
+                                Closed
+                            </option>
+
+                            <option value="draft" {{STATUS_DRAFT_SELECTED}}>
+                                Draft
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Job Type -->
+                    <div>
+
+                        <label for="job-type"
+                               class="block text-sm font-medium
+                                      text-gray-700 mb-2">
+                            Job Type
+                        </label>
+
+                        <select
+                                id="job-type"
+                                name="jobType"
+                                class="w-full border border-gray-200 rounded-xl
+                                       px-4 py-3 bg-white outline-none
+                                       focus:ring-2 focus:ring-blue-100
+                                       focus:border-brand">
+
+                            <option value="" {{TYPE_ALL_SELECTED}}>
+                                All Job Types
+                            </option>
+
+                            <option value="full-time" {{TYPE_FULL_TIME_SELECTED}}>
+                                Full-time
+                            </option>
+
+                            <option value="part-time" {{TYPE_PART_TIME_SELECTED}}>
+                                Part-time
+                            </option>
+
+                            <option value="internship" {{TYPE_INTERNSHIP_SELECTED}}>
+                                Internship
+                            </option>
+
+                            <option value="contract" {{TYPE_CONTRACT_SELECTED}}>
+                                Contract
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+                    <div class="md:col-span-2 xl:col-span-4
+                                flex flex-wrap gap-3">
+
+                        <button
+                                type="submit"
+                                class="bg-brand hover:bg-brandDark text-white
+                                       font-semibold px-6 py-3 rounded-xl
+                                       transition">
+
+                            Search Jobs
+
+                        </button>
+
+                        <a href="/recruiter/jobs.html"
+                           class="border border-gray-200 hover:bg-gray-50
+                                  text-gray-700 font-semibold px-6 py-3
+                                  rounded-xl transition">
+
+                            Reset Filters
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- JOB POSTINGS TABLE -->
+            <!-- ================================================== -->
+
+            <section class="bg-white rounded-2xl border border-gray-100
+                            shadow-sm">
+
+                <!-- Table Heading -->
+                <div class="p-6 border-b border-gray-100
+                            flex flex-col sm:flex-row sm:items-center
+                            sm:justify-between gap-3">
+
+                    <div>
+
+                        <h2 class="text-lg font-bold text-dark">
+                            All Job Postings
+                        </h2>
+
+                        <p class="text-sm text-muted mt-1">
+                            Review and manage your published vacancies.
+                        </p>
+
+                    </div>
+
+                    <span class="text-sm text-muted">
+                        {{SHOWING_JOBS}}
+                    </span>
+
+                </div>
+
+
+                <!-- Responsive Table -->
+                <div class="overflow-x-auto">
+
+                    <table class="w-full min-w-[950px] text-left">
+
+                        <thead class="bg-gray-50 text-gray-500
+                                      text-xs uppercase tracking-wider">
+
+                        <tr>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Job Details
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Applicants
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Posted Date
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Deadline
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Status
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <!-- Java backend will insert database job rows here -->
+                        <tbody class="divide-y divide-gray-100 text-sm">
+
+                        {{JOB_ROWS}}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ================================================== -->
+                <!-- TABLE FOOTER / PAGINATION -->
+                <!-- ================================================== -->
+
+                <div class="p-6 border-t border-gray-100
+                            flex flex-col sm:flex-row sm:items-center
+                            sm:justify-between gap-4">
+
+                    <p class="text-sm text-muted">
+                        {{PAGINATION_INFO}}
+                    </p>
+
+                    <div class="flex items-center gap-2">
+
+                        {{PAGINATION_BUTTONS}}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- INFORMATION NOTE -->
+            <!-- ================================================== -->
+
+            <div class="mt-6 bg-blue-50 border border-blue-100
+                        rounded-xl p-4 flex gap-3">
+
+                <span class="text-brand text-xl">ⓘ</span>
+
+                <p class="text-sm text-blue-800">
+                    Your job postings and summary statistics will be loaded
+                    from the CareerConnect database. Use the search and
+                    filters to find your listings.
+                </p>
+
+            </div>
+
+
+            <!-- Footer -->
+            <footer class="text-center text-sm text-gray-400 py-8">
+                © 2026 CareerConnect. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

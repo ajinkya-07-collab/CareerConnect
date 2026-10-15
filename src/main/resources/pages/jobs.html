@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | CareerConnect</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind custom configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom CSS: only for effects not conveniently handled by Tailwind -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .job-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(23, 32, 51, 0.09);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-dark">
+
+<!-- ===================================================== -->
+<!-- NAVBAR -->
+<!-- ===================================================== -->
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-xl font-bold text-white">
+                C
+            </div>
+
+            <span class="text-2xl font-extrabold tracking-tight text-dark">
+          Career<span class="text-brand">Connect</span>
+        </span>
+        </a>
+
+        <!-- Navigation links -->
+        <div class="hidden items-center gap-8 md:flex">
+            <a href="index.html" class="font-medium text-slate-600 hover:text-brand">
+                Home
+            </a>
+
+            <a href="jobs.html" class="font-semibold text-brand">
+                Find Jobs
+            </a>
+
+            <a href="index.html#about" class="font-medium text-slate-600 hover:text-brand">
+                About Us
+            </a>
+
+            <a href="index.html#contact" class="font-medium text-slate-600 hover:text-brand">
+                Contact
+            </a>
+        </div>
+
+        <!-- Authentication buttons -->
+        <div class="flex items-center gap-3">
+            <a href="login.html"
+               class="hidden rounded-lg px-4 py-2 font-semibold text-dark hover:bg-slate-100 sm:inline-block">
+                Login
+            </a>
+
+            <a href="register.html"
+               class="rounded-lg bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brandDark">
+                Register
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- ===================================================== -->
+<!-- PAGE INTRODUCTION -->
+<!-- ===================================================== -->
+
+<section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+
+        <p class="mb-3 font-semibold uppercase tracking-wider text-brand">
+            Explore Opportunities
+        </p>
+
+        <h1 class="text-4xl font-extrabold leading-tight text-dark md:text-5xl">
+            Find a job that
+            <span class="text-brand">fits your future.</span>
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-muted">
+            Discover exciting career opportunities, connect with recruiters,
+            and take the next step in your professional journey.
+        </p>
+
+        <!-- Search form: visual UI only for now -->
+        <form action="jobs.html"
+              method="get"
+              class="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-12">
+
+            <!-- Keyword field -->
+            <div class="md:col-span-5">
+                <label for="keyword" class="mb-2 block text-sm font-semibold text-slate-700">
+                    Job title or keyword
+                </label>
+
+                <input
+                        type="text"
+                        value=""
+                        id="keyword"
+                        name="keyword"
+                        placeholder="e.g. Java Developer"
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+            </div>
+
+            <!-- Location field -->
+            <div class="md:col-span-4">
+                <label for="location" class="mb-2 block text-sm font-semibold text-slate-700">
+                    Location
+                </label>
+
+                <input
+                        type="text"
+                        value=""
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Pune, Mumbai"
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+            </div>
+
+            <!-- Search button -->
+            <div class="flex items-end md:col-span-3">
+                <button
+                        type="submit"
+                        class="w-full rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brandDark">
+                    Search Jobs
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- MAIN JOB LISTING SECTION -->
+<!-- ===================================================== -->
+
+<main class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+
+    <!-- Section heading -->
+    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+
+        <div>
+            <p class="font-semibold text-brand">Career Opportunities</p>
+
+            <h2 class="mt-2 text-3xl font-extrabold text-dark">
+                Latest Job Openings
+            </h2>
+
+            <p class="mt-2 text-muted">
+                Explore opportunities from companies looking for talented candidates.
+            </p>
+        </div>
+
+        <p class="text-sm text-slate-500">
+            Showing sample job listings
+        </p>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FILTERS AND JOB CARDS -->
+    <!-- ===================================================== -->
+
+    <div class="grid gap-8 lg:grid-cols-12">
+
+        <!-- ===================================================== -->
+        <!-- FILTER SIDEBAR -->
+        <!-- ===================================================== -->
+
+        <aside class="h-fit rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-3">
+
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-xl font-bold text-dark">Filters</h3>
+
+                <a href="jobs.html" class="text-sm font-semibold text-brand hover:underline">
+                    Clear all
+                </a>
+            </div>
+
+            <!-- Job type filter -->
+            <form action="jobs.html" method="get">
+
+                <div class="border-b border-slate-200 pb-6">
+
+                    <h4 class="mb-4 font-bold text-dark">Job Type</h4>
+
+                    <div class="space-y-3">
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="type" value="Full-time"
+                                   class="h-4 w-4 accent-brand">
+                            Full-time
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="type" value="Part-time"
+                                   class="h-4 w-4 accent-brand">
+                            Part-time
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="type" value="Internship"
+                                   class="h-4 w-4 accent-brand">
+                            Internship
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="type" value="Contract"
+                                   class="h-4 w-4 accent-brand">
+                            Contract
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <!-- Experience level filter -->
+                <div class="border-b border-slate-200 py-6">
+
+                    <h4 class="mb-4 font-bold text-dark">Experience Level</h4>
+
+                    <div class="space-y-3">
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="experience" value="Fresher"
+                                   class="h-4 w-4 accent-brand">
+                            Fresher
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="experience" value="Entry Level"
+                                   class="h-4 w-4 accent-brand">
+                            Entry Level
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="experience" value="1-3 Years"
+                                   class="h-4 w-4 accent-brand">
+                            1–3 Years
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="experience" value="3+ Years"
+                                   class="h-4 w-4 accent-brand">
+                            3+ Years
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <!-- Work mode filter -->
+                <div class="border-b border-slate-200 py-6">
+
+                    <h4 class="mb-4 font-bold text-dark">Work Mode</h4>
+
+                    <div class="space-y-3">
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="workMode" value="On-site"
+                                   class="h-4 w-4 accent-brand">
+                            On-site
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="workMode" value="Remote"
+                                   class="h-4 w-4 accent-brand">
+                            Remote
+                        </label>
+
+                        <label class="flex items-center gap-3 text-slate-600">
+                            <input type="checkbox" name="workMode" value="Hybrid"
+                                   class="h-4 w-4 accent-brand">
+                            Hybrid
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <!-- Apply filter button -->
+                <button
+                        type="submit"
+                        class="mt-6 w-full rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brandDark">
+                    Apply Filters
+                </button>
+
+            </form>
+
+        </aside>
+
+
+        <!-- ===================================================== -->
+        <!-- JOB LISTINGS -->
+        <!-- ===================================================== -->
+
+        <section class="space-y-5 lg:col-span-9">
+
+            <!-- JOB_LISTINGS_PLACEHOLDER -->
+
+
+            <!-- ===================================================== -->
+            <!-- PAGINATION UI -->
+            <!-- ===================================================== -->
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-6">
+
+                <button
+                        type="button"
+                        class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-500 hover:bg-slate-100">
+                    ← Previous
+                </button>
+
+                <button
+                        type="button"
+                        class="rounded-lg bg-brand px-4 py-2 font-semibold text-white">
+                    1
+                </button>
+
+                <button
+                        type="button"
+                        class="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:bg-slate-100">
+                    2
+                </button>
+
+                <button
+                        type="button"
+                        class="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:bg-slate-100">
+                    3
+                </button>
+
+                <button
+                        type="button"
+                        class="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:bg-slate-100">
+                    Next →
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ===================================================== -->
+<!-- CALL TO ACTION -->
+<!-- ===================================================== -->
+
+<section class="px-5 pb-16 lg:px-8">
+    <div class="mx-auto max-w-7xl rounded-3xl bg-brand px-6 py-12 text-center text-white md:px-12">
+
+        <h2 class="text-3xl font-extrabold md:text-4xl">
+            Ready to take the next step?
+        </h2>
+
+        <p class="mx-auto mt-4 max-w-2xl leading-7 text-blue-100">
+            Create your candidate account to explore opportunities and keep track
+            of your job applications.
+        </p>
+
+        <a href="register.html"
+           class="mt-7 inline-block rounded-lg bg-white px-7 py-3 font-bold text-brand hover:bg-blue-50">
+            Create Your Account
+        </a>
+
+    </div>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<footer class="bg-dark text-slate-300">
+
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+
+        <!-- Brand information -->
+        <div>
+            <a href="index.html" class="text-2xl font-extrabold text-white">
+                Career<span class="text-blue-400">Connect</span>
+            </a>
+
+            <p class="mt-4 max-w-xs leading-7 text-slate-400">
+                Connecting talented candidates with opportunities to build
+                meaningful careers.
+            </p>
+        </div>
+
+
+        <!-- Candidate links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">For Candidates</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="jobs.html" class="hover:text-white">Browse Jobs</a>
+                </li>
+
+                <li>
+                    <a href="register.html" class="hover:text-white">Create Account</a>
+                </li>
+
+                <li>
+                    <a href="login.html" class="hover:text-white">Candidate Login</a>
+                </li>
+
+                <li>
+                    <a href="candidate/applications.html" class="hover:text-white">
+                        My Applications
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Recruiter links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">For Recruiters</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="login.html" class="hover:text-white">Recruiter Login</a>
+                </li>
+
+                <li>
+                    <a href="recruiter/dashboard.html" class="hover:text-white">
+                        Recruiter Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="recruiter/post-job.html" class="hover:text-white">
+                        Post a Job
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Quick links -->
+        <div>
+            <h3 class="mb-4 font-bold text-white">Quick Links</h3>
+
+            <ul class="space-y-3">
+                <li>
+                    <a href="index.html" class="hover:text-white">Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about" class="hover:text-white">About Us</a>
+                </li>
+
+                <li>
+                    <a href="index.html#contact" class="hover:text-white">Contact</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <!-- Copyright -->
+    <div class="border-t border-slate-700 px-5 py-5 text-center text-sm text-slate-400">
+        © 2026 CareerConnect. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

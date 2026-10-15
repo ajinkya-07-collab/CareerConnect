@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CareerConnect</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        brand: "#4361ee",
+                        brandDark: "#3049c7",
+                        dark: "#172033",
+                        muted: "#68758b"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+
+<body class="bg-gray-50 text-dark">
+
+
+<div class="min-h-screen flex">
+
+
+    <!-- ================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ================================================== -->
+
+    <aside class="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col">
+
+
+        <!-- LOGO -->
+
+        <div class="px-6 py-6 border-b border-gray-100">
+
+            <a href="../index.html"
+               class="text-2xl font-bold text-brand">
+
+                CareerConnect
+
+            </a>
+
+            <p class="text-xs text-muted mt-1">
+
+                Administration Panel
+
+            </p>
+
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- ADMIN PROFILE -->
+        <!-- ================================================== -->
+
+        <div class="px-6 py-5 border-b border-gray-100">
+
+            <div class="flex items-center gap-3">
+
+
+                <div class="w-11 h-11 rounded-xl bg-indigo-100
+                            text-brand flex items-center
+                            justify-center font-bold">
+
+                    {{ADMIN_INITIALS}}
+
+                </div>
+
+
+                <div>
+
+                    <h3 class="font-semibold text-sm">
+
+                        {{ADMIN_NAME}}
+
+                    </h3>
+
+                    <p class="text-xs text-muted mt-1">
+
+                        Administrator
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- NAVIGATION -->
+        <!-- ================================================== -->
+
+        <nav class="flex-1 px-4 py-6 space-y-2">
+
+
+            <a href="dashboard.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      bg-indigo-50 text-brand">
+
+                <span>▦</span>
+
+                <span class="font-semibold">
+
+                    Dashboard
+
+                </span>
+
+            </a>
+
+
+            <a href="users.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-100">
+
+                <span>♙</span>
+
+                <span class="font-medium">
+
+                    Manage Users
+
+                </span>
+
+            </a>
+
+
+            <a href="recruiters.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-100">
+
+                <span>♧</span>
+
+                <span class="font-medium">
+
+                    Manage Recruiters
+
+                </span>
+
+            </a>
+
+
+            <a href="jobs.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-100">
+
+                <span>▤</span>
+
+                <span class="font-medium">
+
+                    Manage Jobs
+
+                </span>
+
+            </a>
+
+
+            <a href="reports.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-100">
+
+                <span>▥</span>
+
+                <span class="font-medium">
+
+                    Reports & Analytics
+
+                </span>
+
+            </a>
+
+
+            <a href="settings.html"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl
+                      text-gray-600 hover:bg-gray-100">
+
+                <span>⚙</span>
+
+                <span class="font-medium">
+
+                    Settings
+
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- ================================================== -->
+        <!-- LOGOUT -->
+        <!-- ================================================== -->
+
+        <div class="p-4 border-t border-gray-100">
+
+            <form action="/logout" method="POST">
+
+                <button
+                        type="submit"
+                        class="w-full flex items-center gap-3
+                               px-4 py-3 rounded-xl
+                               text-red-600 hover:bg-red-50
+                               text-left">
+
+                    <span>↪</span>
+
+                    <span class="font-medium">
+
+                        Logout
+
+                    </span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- ================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================== -->
+
+    <main class="flex-1 min-w-0">
+
+
+        <!-- ================================================== -->
+        <!-- TOP NAVBAR -->
+        <!-- ================================================== -->
+
+        <header class="bg-white border-b border-gray-200
+                       px-5 md:px-8 py-4">
+
+
+            <div class="flex flex-col sm:flex-row
+                        sm:items-center justify-between gap-4">
+
+
+                <div>
+
+                    <p class="text-sm text-muted">
+
+                        Administration / Dashboard
+
+                    </p>
+
+
+                    <h1 class="text-xl md:text-2xl font-bold mt-1">
+
+                        Admin Dashboard
+
+                    </h1>
+
+                </div>
+
+
+                <!-- ADMIN PROFILE -->
+
+                <div class="flex items-center
+                            justify-between sm:justify-end gap-4">
+
+
+                    <div class="text-right">
+
+                        <p class="text-sm font-semibold">
+
+                            {{ADMIN_NAME}}
+
+                        </p>
+
+                        <p class="text-xs text-muted">
+
+                            Administrator Account
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="w-10 h-10 rounded-full
+                                bg-indigo-100 text-brand
+                                flex items-center justify-center
+                                font-bold">
+
+                        {{ADMIN_INITIALS}}
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- ================================================== -->
+        <!-- PAGE BODY -->
+        <!-- ================================================== -->
+
+        <div class="p-5 md:p-8 max-w-7xl mx-auto">
+
+
+            <!-- ================================================== -->
+            <!-- WELCOME SECTION -->
+            <!-- ================================================== -->
+
+            <section class="mb-8">
+
+
+                <div class="flex flex-col md:flex-row
+                            md:items-center justify-between gap-5">
+
+
+                    <div>
+
+                        <h2 class="text-2xl font-bold">
+
+                            Welcome, {{ADMIN_NAME}}!
+
+                        </h2>
+
+
+                        <p class="text-muted mt-2">
+
+                            Monitor platform activity and manage
+                            CareerConnect from one place.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="jobs.html"
+                       class="inline-flex justify-center
+                              items-center gap-2
+                              bg-brand text-white px-5 py-3
+                              rounded-xl font-semibold
+                              hover:bg-brandDark">
+
+                        <span>＋</span>
+
+                        Review Job Postings
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- STATISTICS CARDS -->
+            <!-- ================================================== -->
+
+            <section class="grid grid-cols-1 sm:grid-cols-2
+                            xl:grid-cols-4 gap-5 mb-8">
+
+
+                <!-- TOTAL CANDIDATES -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-indigo-50 text-brand
+                                    flex items-center justify-center
+                                    text-2xl">
+
+                            ♙
+
+                        </div>
+
+
+                        <span class="text-xs font-semibold
+                                     bg-green-50 text-green-700
+                                     px-3 py-1 rounded-full">
+
+                            Platform
+
+                        </span>
+
+
+                    </div>
+
+
+                    <p class="text-sm text-muted mt-5">
+
+                        Total Candidates
+
+                    </p>
+
+
+                    <h3 class="text-3xl font-bold mt-1">
+
+                        {{TOTAL_CANDIDATES}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Registered job seekers
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- TOTAL RECRUITERS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-purple-50 text-purple-600
+                                    flex items-center justify-center
+                                    text-2xl">
+
+                            ♧
+
+                        </div>
+
+
+                        <span class="text-xs font-semibold
+                                     bg-purple-50 text-purple-700
+                                     px-3 py-1 rounded-full">
+
+                            Employers
+
+                        </span>
+
+
+                    </div>
+
+
+                    <p class="text-sm text-muted mt-5">
+
+                        Total Recruiters
+
+                    </p>
+
+
+                    <h3 class="text-3xl font-bold mt-1">
+
+                        {{TOTAL_RECRUITERS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Registered recruiter accounts
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- TOTAL JOBS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-blue-50 text-blue-600
+                                    flex items-center justify-center
+                                    text-2xl">
+
+                            ▤
+
+                        </div>
+
+
+                        <span class="text-xs font-semibold
+                                     bg-blue-50 text-blue-700
+                                     px-3 py-1 rounded-full">
+
+                            Listings
+
+                        </span>
+
+
+                    </div>
+
+
+                    <p class="text-sm text-muted mt-5">
+
+                        Total Job Postings
+
+                    </p>
+
+
+                    <h3 class="text-3xl font-bold mt-1">
+
+                        {{TOTAL_JOBS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Jobs posted on the platform
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- TOTAL APPLICATIONS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+
+                        <div class="w-12 h-12 rounded-xl
+                                    bg-orange-50 text-orange-600
+                                    flex items-center justify-center
+                                    text-2xl">
+
+                            ▣
+
+                        </div>
+
+
+                        <span class="text-xs font-semibold
+                                     bg-orange-50 text-orange-700
+                                     px-3 py-1 rounded-full">
+
+                            Applications
+
+                        </span>
+
+
+                    </div>
+
+
+                    <p class="text-sm text-muted mt-5">
+
+                        Total Applications
+
+                    </p>
+
+
+                    <h3 class="text-3xl font-bold mt-1">
+
+                        {{TOTAL_APPLICATIONS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Candidate applications submitted
+
+                    </p>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- SECONDARY STATISTICS -->
+            <!-- ================================================== -->
+
+            <section class="grid grid-cols-1 sm:grid-cols-3
+                            gap-5 mb-8">
+
+
+                <!-- PENDING JOBS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+                        <p class="text-sm text-muted">
+
+                            Jobs Pending Review
+
+                        </p>
+
+                        <span class="text-yellow-600 text-xl">
+
+                            ◷
+
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-2xl font-bold mt-3">
+
+                        {{PENDING_JOBS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Listings awaiting administrative review
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- PENDING RECRUITERS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+                        <p class="text-sm text-muted">
+
+                            Recruiters Awaiting Verification
+
+                        </p>
+
+                        <span class="text-purple-600 text-xl">
+
+                            ♧
+
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-2xl font-bold mt-3">
+
+                        {{PENDING_RECRUITERS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Recruiter accounts requiring review
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- REPORTED JOBS -->
+
+                <div class="bg-white border border-gray-200
+                            rounded-2xl p-5">
+
+
+                    <div class="flex items-center
+                                justify-between">
+
+                        <p class="text-sm text-muted">
+
+                            Reported Listings
+
+                        </p>
+
+                        <span class="text-red-600 text-xl">
+
+                            ⚑
+
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-2xl font-bold mt-3">
+
+                        {{REPORTED_JOBS}}
+
+                    </h3>
+
+
+                    <p class="text-xs text-muted mt-2">
+
+                        Job postings flagged for review
+
+                    </p>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- QUICK ACTIONS -->
+            <!-- ================================================== -->
+
+            <section class="bg-white border border-gray-200
+                            rounded-2xl p-5 md:p-6 mb-8">
+
+
+                <div class="mb-5">
+
+                    <h3 class="text-lg font-bold">
+
+                        Quick Actions
+
+                    </h3>
+
+
+                    <p class="text-sm text-muted mt-1">
+
+                        Navigate directly to common
+                        administration tasks.
+
+                    </p>
+
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2
+                            xl:grid-cols-4 gap-4">
+
+
+                    <!-- MANAGE CANDIDATES -->
+
+                    <a href="users.html"
+                       class="border border-gray-200
+                              rounded-xl p-4
+                              hover:border-brand
+                              hover:bg-indigo-50 transition">
+
+
+                        <div class="w-10 h-10 rounded-lg
+                                    bg-indigo-100 text-brand
+                                    flex items-center
+                                    justify-center text-xl">
+
+                            ♙
+
+                        </div>
+
+
+                        <h4 class="font-semibold mt-4">
+
+                            Manage Candidates
+
+                        </h4>
+
+
+                        <p class="text-sm text-muted mt-1">
+
+                            View and manage candidate accounts.
+
+                        </p>
+
+
+                    </a>
+
+
+                    <!-- MANAGE RECRUITERS -->
+
+                    <a href="recruiters.html"
+                       class="border border-gray-200
+                              rounded-xl p-4
+                              hover:border-brand
+                              hover:bg-indigo-50 transition">
+
+
+                        <div class="w-10 h-10 rounded-lg
+                                    bg-purple-100 text-purple-600
+                                    flex items-center
+                                    justify-center text-xl">
+
+                            ♧
+
+                        </div>
+
+
+                        <h4 class="font-semibold mt-4">
+
+                            Review Recruiters
+
+                        </h4>
+
+
+                        <p class="text-sm text-muted mt-1">
+
+                            Review recruiter details and verification.
+
+                        </p>
+
+
+                    </a>
+
+
+                    <!-- MANAGE JOBS -->
+
+                    <a href="jobs.html"
+                       class="border border-gray-200
+                              rounded-xl p-4
+                              hover:border-brand
+                              hover:bg-indigo-50 transition">
+
+
+                        <div class="w-10 h-10 rounded-lg
+                                    bg-blue-100 text-blue-600
+                                    flex items-center
+                                    justify-center text-xl">
+
+                            ▤
+
+                        </div>
+
+
+                        <h4 class="font-semibold mt-4">
+
+                            Manage Job Listings
+
+                        </h4>
+
+
+                        <p class="text-sm text-muted mt-1">
+
+                            Review job postings and their statuses.
+
+                        </p>
+
+
+                    </a>
+
+
+                    <!-- REPORTS -->
+
+                    <a href="reports.html"
+                       class="border border-gray-200
+                              rounded-xl p-4
+                              hover:border-brand
+                              hover:bg-indigo-50 transition">
+
+
+                        <div class="w-10 h-10 rounded-lg
+                                    bg-orange-100 text-orange-600
+                                    flex items-center
+                                    justify-center text-xl">
+
+                            ▥
+
+                        </div>
+
+
+                        <h4 class="font-semibold mt-4">
+
+                            View Reports
+
+                        </h4>
+
+
+                        <p class="text-sm text-muted mt-1">
+
+                            Review platform statistics and activity.
+
+                        </p>
+
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- RECENT JOB POSTINGS -->
+            <!-- ================================================== -->
+
+            <section class="bg-white border border-gray-200
+                            rounded-2xl overflow-hidden mb-8">
+
+
+                <div class="p-5 md:p-6 border-b border-gray-100
+                            flex flex-col sm:flex-row
+                            sm:items-center justify-between gap-3">
+
+
+                    <div>
+
+                        <h3 class="text-lg font-bold">
+
+                            Recent Job Postings
+
+                        </h3>
+
+
+                        <p class="text-sm text-muted mt-1">
+
+                            Recent listings on CareerConnect.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="jobs.html"
+                       class="text-brand text-sm font-semibold
+                              hover:underline">
+
+                        View All Jobs →
+
+                    </a>
+
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+
+                    <table class="w-full text-sm text-left">
+
+
+                        <thead class="bg-gray-50 text-muted">
+
+                        <tr>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Job Title
+
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Company
+
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Posted Date
+
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Applications
+
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Status
+
+                            </th>
+
+                            <th class="px-6 py-4 font-semibold">
+
+                                Action
+
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y divide-gray-100">
+
+                        {{RECENT_JOB_ROWS}}
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- RECENT PLATFORM ACTIVITY -->
+            <!-- ================================================== -->
+
+            <section class="bg-white border border-gray-200
+                            rounded-2xl overflow-hidden mb-8">
+
+
+                <div class="p-5 md:p-6 border-b border-gray-100">
+
+
+                    <h3 class="text-lg font-bold">
+
+                        Recent Platform Activity
+
+                    </h3>
+
+
+                    <p class="text-sm text-muted mt-1">
+
+                        Recent activity across CareerConnect.
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="p-5 md:p-6">
+
+
+                    <div class="text-center py-8
+                                text-gray-400">
+
+                        Recent platform activity will appear here.
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- ADMIN NOTICE -->
+            <!-- ================================================== -->
+
+            <section class="bg-indigo-50 border border-indigo-100
+                            rounded-2xl p-5 md:p-6">
+
+
+                <div class="flex items-start gap-4">
+
+
+                    <div class="w-10 h-10 rounded-xl bg-white
+                                text-brand flex items-center
+                                justify-center text-xl shrink-0">
+
+                        ℹ
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3 class="font-bold">
+
+                            Admin Dashboard
+
+                        </h3>
+
+
+                        <p class="text-sm text-gray-700 mt-2
+                                  leading-relaxed">
+
+                            Dashboard statistics are now connected
+                            to the CareerConnect database.
+
+                        </p>
+
+
+                        <p class="text-sm text-gray-700 mt-2
+                                  leading-relaxed">
+
+                            Administrative actions are protected
+                            by server-side authentication and
+                            authorization.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================================================== -->
+            <!-- FOOTER -->
+            <!-- ================================================== -->
+
+            <footer class="text-center text-sm text-muted py-8">
+
+                © 2026 CareerConnect. All rights reserved.
+
+            </footer>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>
