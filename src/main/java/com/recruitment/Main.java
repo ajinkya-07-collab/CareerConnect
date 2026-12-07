@@ -14,9 +14,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         // Create an HTTP server on port 8080
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress(8080), 0
-        );
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
 
         // =====================================================
         // REGISTER BACKEND HANDLERS
